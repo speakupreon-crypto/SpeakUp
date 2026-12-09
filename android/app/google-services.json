@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "723602645289",
+    "project_id": "speakup-43381",
+    "storage_bucket": "speakup-43381.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:723602645289:android:7d99f7d4065f6b58209738",
+        "android_client_info": {
+          "package_name": "com.speakup.englishcoach"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "723602645289-cgc2fpkhc9q3o5l3i54ri79hd7j9j4a5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC3G2uJCTCEBjO9IxCpCWjAlZmeH6L1qy4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "723602645289-cgc2fpkhc9q3o5l3i54ri79hd7j9j4a5.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
