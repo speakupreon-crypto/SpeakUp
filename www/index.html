@@ -34,22 +34,55 @@ button,select,input,textarea{font:inherit;color:inherit}
 <style>
 .app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100dvh}
 .rail{position:sticky;top:0;height:100dvh;padding:22px 14px;border-right:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;gap:2px;overflow-y:auto}
+.rail:empty{display:none}
+.app:has(.rail:empty),body.auth-gate .app{grid-template-columns:minmax(0,1fr)}
+body.auth-gate .rail,body.auth-gate .mbar,body.auth-gate .tabs,.mbar:empty{display:none!important}
+body.auth-gate .main{max-width:100%;min-height:100dvh;display:grid;place-items:center;padding:clamp(20px,4vw,48px) clamp(16px,4vw,40px);background:radial-gradient(circle at 12% 18%,color-mix(in srgb,var(--tl) 14%,transparent),transparent 42%),radial-gradient(circle at 88% 82%,color-mix(in srgb,var(--acc) 12%,transparent),transparent 44%),var(--bg)}
+.auth-page{width:100%;max-width:1120px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr);gap:clamp(24px,5vw,56px);align-items:center}
+@media(max-width:860px){.auth-page{grid-template-columns:minmax(0,1fr);gap:22px}}
+.auth-hero h1{font-size:clamp(30px,4.4vw,48px);line-height:1.08;letter-spacing:-0.02em;margin:14px 0 12px}
+.auth-hero p.lead{font-size:clamp(15px,1.5vw,18px);color:var(--mute);max-width:560px;margin:0 0 22px}
+.auth-card{max-width:440px;width:100%;justify-self:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px 26px;box-shadow:0 22px 60px rgba(15,23,31,.09);text-align:center}
+.auth-brand{display:inline-flex;align-items:center;gap:11px;font-weight:800;font-size:22px}
+.auth-feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;text-align:left}
+@media(max-width:560px){.auth-feats{grid-template-columns:minmax(0,1fr)}}
+.auth-feat{display:flex;align-items:flex-start;gap:11px;padding:12px 13px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:13.5px}
+.auth-feat .ico{margin:0;width:36px;height:36px;border-radius:10px;flex:none}
+.auth-gbtn{width:100%;min-height:54px;font-size:16px;border-radius:14px;box-shadow:0 3px 12px rgba(0,0,0,.06)}
+.auth-gbtn:hover{border-color:var(--acc)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;padding:0 8px 18px}
 .brand svg{flex:none}
-.rail a{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.rail a{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;transition:background .15s,color .15s}
 .rail a:hover{background:var(--bg)}.rail a.on{background:var(--acc2);color:var(--acc)}
 .rail a svg,.tabs a svg{width:20px;height:20px;flex:none}
-.main{padding:max(22px,env(safe-area-inset-top)) max(4vw,16px) 120px;max-width:980px;width:100%}
+.main{padding:max(24px,env(safe-area-inset-top)) max(3.5vw,18px) 120px;max-width:1080px;width:100%;margin:0 auto}
+.mbar{display:none}
 .tabs{display:none}
-@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}.rail{display:none}
-.tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--mute);text-decoration:none;padding:6px 0;min-height:48px}
-.tabs a.on{color:var(--acc)}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
-.g2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.tile{display:block;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;color:var(--ink);text-decoration:none;min-height:44px}
-.tile:hover{border-color:var(--acc)}.tile b{display:block;font-size:16px}.tile span{font-size:14px;color:var(--mute)}
+@media(max-width:820px){
+  .app{grid-template-columns:minmax(0,1fr)}.rail{display:none}
+  .mbar{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:19;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:max(10px,env(safe-area-inset-top)) 14px 10px}
+  .mbar .brand{padding:0;font-size:17px}
+  .main{padding:16px 14px 110px}
+  .tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--mute);text-decoration:none;padding:6px 0;min-height:48px}
+  .tabs a.on{color:var(--acc)}
+}
+@media(max-width:480px){
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .stat{padding:11px 9px}.stat b{font-size:20px}
+  .card{padding:15px;border-radius:16px}
+}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(15,23,31,.03)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.g2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.tile{display:block;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;color:var(--ink);text-decoration:none;min-height:44px;transition:border-color .15s,transform .15s,box-shadow .15s}
+.tile:hover{border-color:var(--acc);transform:translateY(-1px);box-shadow:0 6px 18px rgba(15,23,31,.05)}.tile b{display:block;font-size:16px}.tile span{font-size:13.5px;color:var(--mute)}
+.dropzone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;border:2px dashed var(--line);border-radius:16px;padding:22px 16px;background:var(--bg);cursor:pointer;transition:border-color .15s,background .15s}
+.dropzone:hover{border-color:var(--tl);background:color-mix(in srgb,var(--tl2) 45%,var(--bg))}
+.focus-grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr))}
+.fopt{display:flex;align-items:flex-start;gap:9px;text-align:left;padding:11px 12px;border-radius:13px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;color:var(--ink);transition:border-color .15s,background .15s}
+.fopt.on{border-color:var(--acc);background:var(--acc2)}
+.fopt b{display:block;font-size:14px}.fopt span{font-size:12.5px;color:var(--mute)}
 .ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--acc2);color:var(--acc);margin-bottom:10px}
 .ico.t{background:var(--tl2);color:var(--tl)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;text-decoration:none;color:var(--ink);font-size:15px}
@@ -69,12 +102,36 @@ textarea{resize:vertical;min-height:90px}
 .banner{border-radius:16px;padding:14px 16px;background:var(--acc2);color:var(--ink);margin-bottom:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
 .spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp 0.8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .hr{height:1px;background:var(--line);margin:14px 0}
+.convo{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--bg);margin-top:8px;flex-wrap:wrap}
+.convo .meta{flex:1;min-width:180px}.convo b{display:block;font-size:15px}
+.modal-bg{position:fixed;inset:0;z-index:60;background:rgba(12,18,24,.55);display:grid;place-items:center;padding:16px}
+.modal{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;max-width:480px;width:100%;max-height:88dvh;overflow-y:auto}
+.su-load{display:flex;align-items:center;gap:14px}
+.su-load.col{flex-direction:column;text-align:center;gap:10px;padding:8px 0}
+.su-anim{flex:none;animation:suFloat 1.8s ease-in-out infinite}
+.su-anim .su-w1{animation:suWave 1.3s ease-in-out infinite}
+.su-anim .su-w2{animation:suWave 1.3s ease-in-out .25s infinite}
+.su-anim .su-b1{transform-origin:33.8px 40px;animation:suBar 1.05s ease-in-out infinite}
+.su-anim .su-b2{transform-origin:37.8px 40px;animation:suBar 1.05s ease-in-out .18s infinite}
+.su-anim .su-b3{transform-origin:41.8px 40px;animation:suBar 1.05s ease-in-out .36s infinite}
+@keyframes suFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2px) scale(1.03)}}
+@keyframes suWave{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes suBar{0%,100%{transform:scaleY(.72)}50%{transform:scaleY(1.12)}}
+.speakbar{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.22);display:flex;align-items:center;gap:8px;max-width:92vw}
+.speakbar[hidden]{display:none}
+.speakbar span{font-size:13.5px;font-weight:700;padding:0 6px;white-space:nowrap}
+.speakbar .btn{min-height:34px;padding:4px 12px;font-size:13px;border-radius:99px}
+.chk{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;cursor:pointer;min-height:38px}
+.chk input{width:18px;height:18px;min-height:18px;margin:0}
+input[type=range]{padding:0;min-height:28px;accent-color:var(--acc);border:0;background:transparent}
 </style>
+<div class="mbar" id="mbar"></div>
 <div class="app">
 <nav class="rail" id="rail"></nav>
 <main class="main" id="main"><div class="card"><h2>Loading your coach…</h2><p class="mute">Getting your practice space ready.</p></div></main>
 </div>
 <nav class="tabs" id="tabs"></nav>
+<div class="speakbar" id="speakbar" hidden></div>
 <div class="toast" id="toast" role="status"></div>
 
 <style>
@@ -156,15 +213,16 @@ quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3
 messages:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
 reminders:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>',
 history:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',
+resume:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
 profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
 more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
 mic:'<path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
 send:'<path d="M4 12l16-8-6 16-2.5-6.5z"/>',
 play:'<path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>'};
 const svg=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
-const NAV=[['home','Home'],['talk','AI Talk'],['interview','Interview'],['drills','Speak drills'],['vocab','Vocabulary'],['quiz','Quiz & tests'],['messages','Email & chat'],['reminders','Reminders'],['history','History'],['profile','My profile']];
-const TABS=[['home','Home'],['talk','Talk'],['interview','Interview'],['learn','Learn'],['more','More']];
-const LEARN=['drills','vocab','quiz'],MORE=['messages','reminders','history','profile'];
+const NAV=[['home','Home'],['talk','AI Talk'],['resume','Resume & Focus'],['interview','Interview'],['drills','Speak drills'],['vocab','Vocabulary'],['quiz','Quiz & tests'],['messages','Email & chat'],['reminders','Reminders'],['history','History'],['profile','My profile']];
+const TABS=[['home','Home'],['talk','Talk'],['resume','Resume'],['learn','Learn'],['more','More']];
+const LEARN=['drills','vocab','quiz'],MORE=['interview','messages','reminders','history','profile'];
 
 /* ---------- content banks ---------- */
 const SCN=[
@@ -274,17 +332,29 @@ const TPL={
 
 /* ---------- state & storage ---------- */
 const LK='speakup_v1';
-const DEF={profile:{name:'',role:'Software Engineer',years:'3.5',company:'',domain:'',stack:'',projects:'',achievements:'',target:'Software Engineer / Senior Software Engineer',targetCo:'',level:'Intermediate',native:'Tamil',goals:'Speak fluently in interviews and team meetings'},settings:{goal:15,rate:0.95,voice:'',times:['08:00','20:30']},vocab:{},history:[]};
+const DEF={
+  profile:{name:'',role:'Software Engineer',years:'3.5',company:'',domain:'',stack:'',projects:'',achievements:'',target:'Software Engineer / Senior Software Engineer',targetCo:'',level:'Intermediate',native:'Tamil',goals:'Speak fluently in interviews and team meetings'},
+  settings:{goal:15,rate:0.95,pitch:1.0,voice:'natural',voiceUri:'',accent:'en-US',replyDepth:'natural',times:['08:00','20:30'],remLead:20,remChannels:{notif:true,email:true,whatsapp:true,sms:true},remContact:{email:'',whatsapp:'',sms:''},remWebhook:''},
+  resume:{fileName:'',updatedAt:0,text:'',focuses:['job_interview'],customFocus:'',targetRole:'',analysis:null,chat:[]},
+  vocab:{},history:[],convos:[],seen:{drills:[],vocab:[],quiz:[],interview:[],scenarios:[]},dynScn:[],dynDrills:[],remSent:{},wod:null
+};
 let S=JSON.parse(JSON.stringify(DEF));
-try{const l=JSON.parse(localStorage.getItem(LK)||'null');if(l){S={...S,...l,profile:{...S.profile,...l.profile},settings:{...S.settings,...l.settings}}}}catch(e){}
+try{const l=JSON.parse(localStorage.getItem(LK)||'null');if(l){S={...S,...l,profile:{...S.profile,...l.profile},settings:{...S.settings,...l.settings,remChannels:{...DEF.settings.remChannels,...(l.settings&&l.settings.remChannels)},remContact:{...DEF.settings.remContact,...(l.settings&&l.settings.remContact)}},resume:{...DEF.resume,...(l.resume||{}),focuses:Array.isArray(l.resume&&l.resume.focuses)?l.resume.focuses:DEF.resume.focuses,chat:Array.isArray(l.resume&&l.resume.chat)?l.resume.chat:[]},seen:{...DEF.seen,...(l.seen||{})},convos:Array.isArray(l.convos)?l.convos:[],dynScn:Array.isArray(l.dynScn)?l.dynScn:[],dynDrills:Array.isArray(l.dynDrills)?l.dynDrills:[],remSent:l.remSent||{}}}}catch(e){}
 const R={db:null,base:null,ready:false,ai:null,tts:null,dict:null,status:'local'};
 function saveLocal(){try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}}
 async function put(path,doc,obj){saveLocal();if(!R.ready)return;try{await R.db.collection(path).doc(doc).set(obj)}catch(e){console.warn('save',e)}}
 async function del(path,doc){saveLocal();if(!R.ready)return;try{await R.db.collection(path).doc(doc).delete()}catch(e){}}
 const saveProfile=()=>put(R.base,'profile',{v:S.profile});
 const saveSettings=()=>put(R.base,'settings',{v:S.settings});
+const saveResume=()=>put(R.base,'resume',{v:trim(S.resume,40000)});
+const saveMeta=()=>put(R.base,'meta',{seen:S.seen,dynScn:S.dynScn,dynDrills:S.dynDrills,wod:S.wod});
 const saveWord=w=>put(R.base+'/lists/vocab',encodeURIComponent(w).replace(/\./g,'%2E'),S.vocab[w]);
-function trim(o,n=4000){const s=JSON.stringify(o);return s.length>n?JSON.parse(JSON.stringify(o,(k,v)=>typeof v==='string'&&v.length>600?v.slice(0,600)+'…':v)):o}
+function trim(o,n=24000){const s=JSON.stringify(o);return s.length>n?JSON.parse(JSON.stringify(o,(k,v)=>typeof v==='string'&&v.length>4000?v.slice(0,4000)+'…':v)):o}
+function saveConvo(c){if(!c||!c.id)return;c.updatedAt=Date.now();const i=S.convos.findIndex(x=>x.id===c.id);if(i>=0)S.convos[i]=c;else S.convos.unshift(c);S.convos=S.convos.slice(0,40);put(R.base+'/lists/convos',c.id,trim(c,30000))}
+function removeConvo(id){S.convos=S.convos.filter(x=>x.id!==id);del(R.base+'/lists/convos',id)}
+function markSeen(cat,keys){if(!S.seen[cat])S.seen[cat]=[];const set=new Set(S.seen[cat]);keys.forEach(k=>{if(k)set.add(String(k))});S.seen[cat]=[...set].slice(-180);saveMeta()}
+function pickUnseen(pool,cat,count,keyFn=x=>x){const seen=new Set(S.seen[cat]||[]);let fresh=pool.filter(x=>!seen.has(String(keyFn(x))));if(fresh.length<count){const rest=shuffle(pool.filter(x=>seen.has(String(keyFn(x)))));fresh=[...shuffle(fresh),...rest];if(pool.length<=seen.size)S.seen[cat]=[];}else{fresh=shuffle(fresh)}const chosen=fresh.slice(0,count);markSeen(cat,chosen.map(keyFn));return chosen}
+function ago(ts){const m=Math.max(0,Math.round((Date.now()-ts)/60000));if(m<2)return 'just now';if(m<60)return m+' min ago';const h=Math.round(m/60);if(h<24)return h+' hr ago';const d=Math.round(h/24);return d+(d===1?' day ago':' days ago')}
 function logH(type,title,score,minutes,detail){const h={id:uid(),type,title,ts:Date.now(),score:score==null?null:Math.round(score),min:minutes||1,detail:trim(detail||{})};S.history.unshift(h);put(R.base+'/lists/history',h.id,h);return h}
 
 async function initCloud(){
@@ -294,17 +364,24 @@ async function initCloud(){
     const id=await user.id();R.db=db;R.base='data/users/'+id;
     const col=db.collection(R.base);
     const timer=new Promise((_,rej)=>setTimeout(()=>rej('timeout'),10000));
-    const [p,s,h,v]=await Promise.race([Promise.all([col.doc('profile').get(),col.doc('settings').get(),db.collection(R.base+'/lists/history').get(),db.collection(R.base+'/lists/vocab').get()]),timer]);
+    const [p,s,m,rs,h,v,cv]=await Promise.race([Promise.all([col.doc('profile').get(),col.doc('settings').get(),col.doc('meta').get(),col.doc('resume').get(),db.collection(R.base+'/lists/history').get(),db.collection(R.base+'/lists/vocab').get(),db.collection(R.base+'/lists/convos').get()]),timer]);
     const cached=[p,s].some(x=>x.metadata&&x.metadata.fromCache);
     if(p.exists)S.profile={...DEF.profile,...p.data().v};
-    if(s.exists)S.settings={...DEF.settings,...s.data().v};
+    if(s.exists)S.settings={...DEF.settings,...s.data().v,remChannels:{...DEF.settings.remChannels,...(s.data().v&&s.data().v.remChannels)},remContact:{...DEF.settings.remContact,...(s.data().v&&s.data().v.remContact)}};
+    if(m.exists){const md=m.data();if(md.seen)S.seen={...DEF.seen,...md.seen};if(Array.isArray(md.dynScn))S.dynScn=md.dynScn;if(Array.isArray(md.dynDrills))S.dynDrills=md.dynDrills;if(md.wod)S.wod=md.wod}
+    if(rs.exists&&rs.data().v){const rv=rs.data().v;S.resume={...DEF.resume,...rv,focuses:Array.isArray(rv.focuses)?rv.focuses:DEF.resume.focuses,chat:Array.isArray(rv.chat)?rv.chat:[]}}
     const remoteH=h.docs.map(d=>({...d.data()}));
     const ids=new Set(remoteH.map(x=>x.id));const localOnly=S.history.filter(x=>!ids.has(x.id));
     S.history=[...remoteH,...localOnly].sort((a,b)=>b.ts-a.ts);
     v.docs.forEach(d=>{const x=d.data();if(x&&x.w)S.vocab[x.w]={...x}});
+    const remoteC=cv.docs.map(d=>({...d.data()}));
+    const cIds=new Set(remoteC.map(x=>x.id));const localC=S.convos.filter(x=>!cIds.has(x.id));
+    S.convos=[...remoteC,...localC].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,40);
     R.ready=true;R.status='cloud';
-    if(!cached){if(!p.exists&&localStorage.getItem(LK))saveProfile();if(!s.exists&&localStorage.getItem(LK))saveSettings();localOnly.forEach(x=>put(R.base+'/lists/history',x.id,x))}
+    if(!cached){if(!p.exists&&localStorage.getItem(LK))saveProfile();if(!s.exists&&localStorage.getItem(LK))saveSettings();if(!m.exists&&localStorage.getItem(LK))saveMeta();if(!rs.exists&&S.resume&&S.resume.text)saveResume();localOnly.forEach(x=>put(R.base+'/lists/history',x.id,x));localC.forEach(c=>put(R.base+'/lists/convos',c.id,trim(c,30000)))}
     saveLocal();paintStatus();route();
+    if(window.SPEAKUP_NATIVE&&S.settings.notif==='ok')window.SpeakupNative.syncReminders(S.settings.times||[],{leadMinutes:Math.max(1,Math.min(180,+(S.settings.remLead||20)))});
+    checkReminders();
   }catch(e){console.warn('cloud',e);R.status='local';paintStatus()}
 }
 function paintStatus(){const el=$('#cloudst');const em=window.SpeakupAuth&&window.SpeakupAuth.user&&window.SpeakupAuth.user.email;if(el)el.innerHTML=R.status==='cloud'?'<span class="pill">Synced'+(em?' · '+esc(em):' to your account')+'</span>':'<span class="pill a">Saved on this device</span>'}
@@ -314,33 +391,256 @@ async function aiText(input){const s=R.ai||await claude.use('sample');if(!s)thro
 function parseJ(t){try{return JSON.parse(t)}catch(e){}const m=String(t).match(/[\[{][\s\S]*[\]}]/);if(m){try{return JSON.parse(m[0])}catch(e){}}return null}
 async function aiJSON(prompt){const t=await aiText(prompt+'\n\nRespond with ONLY valid JSON, no markdown, no commentary.');const j=parseJ(t);if(!j)throw{code:'parse',message:'Could not read the AI answer'};return j}
 function aiErr(e){const c=e&&e.code;if(c==='not_granted')return 'AI access was declined. Built-in content still works.';if(c==='rate_limited')return 'AI is busy — please wait a minute and try again.';if(c==='offline')return 'No internet connection — AI needs internet. Built-in content still works.';if(c==='unavailable')return window.SpeakupAuth?'AI needs the Firebase setup (see README). Built-in content still works.':'AI is not available in this view. Open the app on claude.ai to use AI features.';return 'AI request failed: '+(e&&e.message||'please try again')}
-const P=()=>{const p=S.profile;return `Learner profile: ${p.name||'the learner'}, ${p.role}, ${p.years} years of experience${p.company?' at '+p.company:''}. Domain: ${p.domain||'IT services/software'}. Tech stack: ${p.stack||'not given'}. Projects: ${p.projects||'not given'}. Achievements: ${p.achievements||'not given'}. Target role: ${p.target}${p.targetCo?' at '+p.targetCo:''}. English level: ${p.level}. Native language: ${p.native}. Goal: ${p.goals}.`};
+const FOCUS_OPTS=[
+  ['job_interview','🎯 Job Switch & Interviews','Prepare answers for technical, HR & behavioural rounds'],
+  ['office_comm','💼 Office & Client Communication','Stand-ups, status updates, leadership & client calls'],
+  ['senior_growth','🚀 Promotion / Senior Role','System design, ownership, impact & executive presence'],
+  ['spoken_fluency','🗣️ Spoken English & Fluency','Clearer explanations, natural phrasing & confidence'],
+  ['resume_polish','📝 Resume Impact & ATS Check','Stronger bullet points, metrics & role alignment'],
+  ['job_outreach','✉️ Job Outreach & Emails','Referrals, follow-ups, WhatsApp & LinkedIn messages']
+];
+const focusLabel=k=>(FOCUS_OPTS.find(x=>x[0]===k)||[])[1]||k;
+const P=()=>{const p=S.profile,r=S.resume||{};const fList=(r.focuses||[]).map(focusLabel).join(', ');const resCtx=r.text?`\nUploaded resume summary/text:\n${r.text.slice(0,2200)}`:'';return `Learner profile: ${p.name||'the learner'}, ${p.role}, ${p.years} years of experience${p.company?' at '+p.company:''}. Domain: ${p.domain||'IT services/software'}. Tech stack: ${p.stack||'not given'}. Projects: ${p.projects||'not given'}. Achievements: ${p.achievements||'not given'}. Target role: ${r.targetRole||p.target}${p.targetCo?' at '+p.targetCo:''}. English level: ${p.level}. Native language: ${p.native}. Goal: ${p.goals}.${fList?' Main focus: '+fList+(r.customFocus?' ('+r.customFocus+')':''):''}.${resCtx}`};
 
-/* ---------- voice ---------- */
-let speakingBtn=null;
-async function speak(text,btn){
-  try{const t=R.tts;if(t){await t.speak(String(text).slice(0,1900),{rate:+S.settings.rate||1,language:'en',...(S.settings.voice?{voice:S.settings.voice}:{})});return}}catch(e){if(e&&e.code==='busy')toast('Stop the mic first, then play.');else if(!(e&&e.code==='viewer_stopped'))fallbackSpeak(text);return}
-  fallbackSpeak(text);
+/* ---------- voice & AI voice changer ---------- */
+const VOICE_PRESETS={
+  natural:{label:'Natural Coach',pitch:1.0,rate:0.95},
+  executive:{label:'Deep Executive (Interview)',pitch:0.82,rate:0.98},
+  warm:{label:'Warm Mentor',pitch:1.14,rate:0.95},
+  crisp:{label:'Crisp & Fast HR',pitch:0.96,rate:1.08},
+  clear:{label:'Slow & Clear Tutor',pitch:1.0,rate:0.80},
+  custom:{label:'Custom',pitch:1.0,rate:1.0}
+};
+let VOICE_LIST=[];
+async function loadVoices(){
+  const list=[];
+  try{
+    if(R.tts&&typeof R.tts.getVoices==='function'){
+      const nv=await R.tts.getVoices();
+      (nv||[]).forEach((v,i)=>{if(/^en/i.test(v.lang||'')||list.length<12)list.push({id:String(v.voiceURI||v.name||i),index:v.index!=null?v.index:i,name:v.name,lang:v.lang||'en-US'})});
+    }else if(window.speechSynthesis){
+      const wv=speechSynthesis.getVoices()||[];
+      wv.forEach((v,i)=>{if(/^en/i.test(v.lang||''))list.push({id:String(v.voiceURI||v.name||i),index:i,name:v.name,lang:v.lang||'en-US',raw:v})});
+    }
+  }catch(e){}
+  list.sort((a,b)=>(/^en/i.test(b.lang)?1:0)-(/^en/i.test(a.lang)?1:0)||(a.lang||'').localeCompare(b.lang||'')||(a.name||'').localeCompare(b.name||''));
+  VOICE_LIST=list;
+  return list;
 }
-function fallbackSpeak(text){try{const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=+S.settings.rate||1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast('Audio playback is not available here.')}}
-let dictTarget=null,dictBtn=null,dictBase='';
+if(window.speechSynthesis&&'onvoiceschanged' in window.speechSynthesis){window.speechSynthesis.onvoiceschanged=()=>{loadVoices().then(()=>{const sel=$('#s_vuri');if(sel)fillVoiceSel(sel)})}}
+function fillVoiceSel(sel){
+  if(!sel)return;
+  const cur=S.settings.voiceUri||'';
+  sel.innerHTML='<option value="">Auto (matches accent)</option>'+VOICE_LIST.map(v=>`<option value="${esc(v.id)}" ${cur===v.id?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('');
+}
+function activeVoiceOpts(overrideRate){
+  const st=S.settings,pr=VOICE_PRESETS[st.voice]||VOICE_PRESETS.natural;
+  const rate=overrideRate!=null?overrideRate:(st.voice==='custom'||st.rate?+st.rate:pr.rate)||1;
+  const pitch=st.voice==='custom'?(+st.pitch||1):pr.pitch;
+  const lang=st.accent||'en-US';
+  let match=VOICE_LIST.find(v=>v.id===st.voiceUri);
+  if(!match&&VOICE_LIST.length)match=VOICE_LIST.find(v=>String(v.lang||'').toLowerCase().startsWith(lang.toLowerCase()))||VOICE_LIST[0];
+  return {rate,pitch,lang,voiceIndex:match?match.index:null,rawVoice:match&&match.raw?match.raw:null};
+}
+const ttsActive={state:'idle',btn:null,origHtml:'',token:0,text:'',opts:null,offset:0,baseOffset:0};
+function restoreSpeakBtn(){
+  const isb=$('#inlineStopBtn');if(isb)isb.remove();
+  if(ttsActive.btn&&document.body.contains(ttsActive.btn)&&ttsActive.origHtml){ttsActive.btn.innerHTML=ttsActive.origHtml}
+  ttsActive.btn=null;ttsActive.origHtml='';
+}
+function renderSpeakBar(){
+  const bar=$('#speakbar');if(!bar)return;
+  if(ttsActive.state==='idle'){bar.hidden=true;bar.innerHTML='';restoreSpeakBtn();return}
+  bar.hidden=false;
+  const paused=ttsActive.state==='paused';
+  bar.innerHTML=`<span>${paused?'⏸ AI paused':'🔊 AI speaking…'}</span><button class="btn" data-act="ttsPause">${paused?'▶ Resume':'⏸ Pause'}</button><button class="btn p" data-act="ttsStop">⏹ Stop</button>`;
+  if(ttsActive.btn&&document.body.contains(ttsActive.btn)){
+    const b=ttsActive.btn;
+    b.textContent=paused?'▶ Resume':'⏸ Pause';
+    let isb=$('#inlineStopBtn');
+    if(!isb){
+      isb=document.createElement('button');
+      isb.id='inlineStopBtn';
+      isb.type='button';
+      isb.dataset.act='ttsStop';
+      isb.className=b.classList.contains('say')?'say':'btn sm';
+      if(!b.classList.contains('say'))isb.style.marginLeft='4px';
+      else isb.style.marginLeft='10px';
+      isb.textContent='⏹ Stop';
+      b.insertAdjacentElement('afterend',isb);
+    }
+  }
+}
+async function stopSpeaking(){
+  ttsActive.token++;
+  ttsActive.state='idle';
+  ttsActive.text='';ttsActive.offset=0;ttsActive.baseOffset=0;
+  renderSpeakBar();
+  try{if(R.tts&&R.tts.stop)await R.tts.stop()}catch(e){}
+  try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+}
+async function pauseResumeSpeaking(){
+  if(ttsActive.state==='idle')return;
+  if(ttsActive.state==='speaking'){
+    ttsActive.state='paused';renderSpeakBar();
+    if(R.tts&&R.tts.pause){try{await R.tts.pause()}catch(e){}}
+    else if(window.speechSynthesis){try{speechSynthesis.pause()}catch(e){}}
+  }else if(ttsActive.state==='paused'){
+    const myTok=ttsActive.token;
+    ttsActive.state='speaking';renderSpeakBar();
+    if(R.tts&&R.tts.resume){
+      try{await R.tts.resume()}catch(e){}
+      if(ttsActive.token===myTok&&ttsActive.state==='speaking'){ttsActive.state='idle';renderSpeakBar()}
+    }else if(window.speechSynthesis){
+      try{speechSynthesis.resume()}catch(e){}
+      setTimeout(()=>{
+        if(ttsActive.token===myTok&&ttsActive.state==='speaking'&&!speechSynthesis.speaking&&!speechSynthesis.pending&&ttsActive.text){
+          let start=Math.max(0,Math.min(ttsActive.offset,ttsActive.text.length));
+          while(start>0&&!/\s/.test(ttsActive.text.charAt(start-1)))start--;
+          ttsActive.baseOffset=start;
+          const rem=ttsActive.text.slice(start).trim();
+          if(rem)fallbackSpeak(rem,ttsActive.opts,myTok);
+          else{ttsActive.state='idle';renderSpeakBar()}
+        }
+      },240);
+    }
+  }
+}
+async function speak(text,btn,overrideRate){
+  if(btn&&ttsActive.btn===btn&&ttsActive.state!=='idle'){await pauseResumeSpeaking();return}
+  await stopSpeaking();
+  if(!VOICE_LIST.length)await loadVoices();
+  const o=activeVoiceOpts(overrideRate);
+  const myTok=++ttsActive.token;
+  ttsActive.state='speaking';
+  ttsActive.btn=btn||null;
+  ttsActive.origHtml=btn?btn.innerHTML:'';
+  ttsActive.text=String(text).slice(0,3000);
+  ttsActive.opts=o;
+  ttsActive.offset=0;
+  ttsActive.baseOffset=0;
+  renderSpeakBar();
+  try{
+    const t=R.tts;
+    if(t){
+      await t.speak(ttsActive.text,{rate:o.rate,pitch:o.pitch,lang:o.lang,voiceIndex:o.voiceIndex});
+      if(ttsActive.token===myTok&&ttsActive.state==='speaking'){ttsActive.state='idle';renderSpeakBar()}
+      return;
+    }
+  }catch(e){
+    if(e&&e.code==='busy'){toast('Stop the mic first, then play.');ttsActive.state='idle';renderSpeakBar();return}
+    if(e&&e.code==='viewer_stopped'){ttsActive.state='idle';renderSpeakBar();return}
+  }
+  fallbackSpeak(ttsActive.text,o,myTok);
+}
+function fallbackSpeak(text,o,myTok){
+  try{
+    o=o||activeVoiceOpts();
+    const u=new SpeechSynthesisUtterance(String(text));
+    u.lang=o.lang||'en-US';u.rate=o.rate||1;u.pitch=o.pitch||1;
+    if(o.rawVoice)u.voice=o.rawVoice;
+    u.onboundary=ev=>{if(ttsActive.token===myTok&&ev&&typeof ev.charIndex==='number')ttsActive.offset=ttsActive.baseOffset+ev.charIndex};
+    u.onend=()=>{if(ttsActive.token===myTok&&ttsActive.state==='speaking'){ttsActive.state='idle';renderSpeakBar()}};
+    u.onerror=()=>{if(ttsActive.token===myTok&&ttsActive.state!=='paused'){ttsActive.state='idle';renderSpeakBar()}};
+    const busy=speechSynthesis.speaking||speechSynthesis.pending;
+    speechSynthesis.cancel();
+    speechSynthesis.resume();
+    if(busy)setTimeout(()=>{if(ttsActive.token===myTok)try{speechSynthesis.speak(u)}catch(e){}},45);
+    else speechSynthesis.speak(u);
+  }catch(e){ttsActive.state='idle';renderSpeakBar();toast('Audio playback is not available here.')}
+}
+function voiceModalHtml(){
+  const st=S.settings;
+  return `<div class="modal-bg" id="vmod" data-act="vcCloseBg"><div class="modal">
+  <div class="row" style="justify-content:space-between"><h3 style="margin:0">AI Voice Changer</h3><button class="btn sm" data-act="vcClose">Close</button></div>
+  <p class="sm mute">Change the AI coach's voice style, accent, pitch, and speed anytime.</p>
+  <label for="vc_preset">Voice style</label><select id="vc_preset">${Object.entries(VOICE_PRESETS).map(([k,v])=>`<option value="${k}" ${st.voice===k?'selected':''}>${v.label}</option>`).join('')}</select>
+  <div class="g2">
+    <div><label for="vc_accent">English accent</label><select id="vc_accent">${[['en-US','US English'],['en-GB','UK (British)'],['en-IN','Indian English'],['en-AU','Australian English']].map(([k,l])=>`<option value="${k}" ${st.accent===k?'selected':''}>${l}</option>`).join('')}</select></div>
+    <div><label for="vc_vuri">System voice</label><select id="vc_vuri"><option value="">Loading voices…</option></select></div>
+  </div>
+  <label for="vc_pitch">Voice pitch: <span id="vc_pv">${(+st.pitch||1).toFixed(2)}</span></label><input type="range" id="vc_pitch" min="0.7" max="1.4" step="0.02" value="${+st.pitch||1}">
+  <label for="vc_rate">Speaking speed: <span id="vc_rv">${(+st.rate||0.95).toFixed(2)}x</span></label><input type="range" id="vc_rate" min="0.7" max="1.35" step="0.05" value="${+st.rate||0.95}">
+  <div class="row" style="margin-top:12px"><button class="btn p" data-act="say" data-text="Hello! I am your SpeakUp interview and communication coach. Let us practice speaking clearly and confidently.">${svg('play',16)}Test voice</button><button class="btn" data-act="vcClose">Done</button></div>
+  </div></div>`;
+}
+async function openVoiceModal(){
+  await loadVoices();
+  const old=$('#vmod');if(old)old.remove();
+  document.body.insertAdjacentHTML('beforeend',voiceModalHtml());
+  fillVoiceSel($('#vc_vuri'));
+  $('#vc_preset').addEventListener('change',e=>{
+    const k=e.target.value,p=VOICE_PRESETS[k];S.settings.voice=k;
+    if(k!=='custom'&&p){S.settings.pitch=p.pitch;S.settings.rate=p.rate;$('#vc_pitch').value=p.pitch;$('#vc_pv').textContent=p.pitch.toFixed(2);$('#vc_rate').value=p.rate;$('#vc_rv').textContent=p.rate.toFixed(2)+'x'}
+    saveSettings();
+  });
+  $('#vc_accent').addEventListener('change',e=>{S.settings.accent=e.target.value;saveSettings()});
+  $('#vc_vuri').addEventListener('change',e=>{S.settings.voiceUri=e.target.value;saveSettings()});
+  $('#vc_pitch').addEventListener('input',e=>{S.settings.voice='custom';$('#vc_preset').value='custom';S.settings.pitch=+e.target.value;$('#vc_pv').textContent=S.settings.pitch.toFixed(2);saveSettings()});
+  $('#vc_rate').addEventListener('input',e=>{S.settings.voice='custom';$('#vc_preset').value='custom';S.settings.rate=+e.target.value;$('#vc_rv').textContent=S.settings.rate.toFixed(2)+'x';saveSettings()});
+}
+
+/* ---------- continuous dictation (mic) ---------- */
+let dictTargetId=null,dictBtnId=null,dictBase='',dictLive=false,dictBusy=false;
+const getDictEl=()=>dictTargetId?document.getElementById(dictTargetId):null;
+const getDictBtn=()=>dictBtnId?document.getElementById(dictBtnId):null;
+function syncMicUI(){
+  document.querySelectorAll('.mic.live').forEach(b=>b.classList.remove('live'));
+  const b=getDictBtn();
+  if(b&&dictLive)b.classList.add('live');
+}
 function wireDict(d){
-  d.onPartial(({text})=>{if(dictTarget)dictTarget.value=(dictBase+' '+text).trim()});
-  d.onFinal(({text})=>{if(dictTarget){dictBase=(dictBase+' '+text).trim();dictTarget.value=dictBase;dictTarget.dispatchEvent(new Event('input',{bubbles:true}))}});
-  d.onState(({state})=>{if(dictBtn)dictBtn.classList.toggle('live',state==='listening');if(state==='idle'&&dictBtn){const cb=dictBtn.dataset.after;dictBtn=null;if(cb&&AFTER[cb])AFTER[cb]()}});
+  if(!d||d._wired)return;d._wired=true;
+  d.onPartial(({text})=>{
+    const el=getDictEl();if(!el)return;
+    el.value=(dictBase+' '+text).trim();
+    el.scrollTop=el.scrollHeight;
+  });
+  d.onFinal(({text})=>{
+    const el=getDictEl();if(!el)return;
+    dictBase=(dictBase+' '+text).trim();
+    el.value=dictBase;
+    el.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+  d.onState(({state})=>{
+    dictLive=(state==='listening');
+    syncMicUI();
+    if(state==='idle'){
+      const b=getDictBtn();
+      const cb=b&&b.dataset.after;
+      dictBtnId=null;dictTargetId=null;
+      if(cb&&AFTER[cb])AFTER[cb]();
+    }
+  });
+  if(d.onError){d.onError(e=>{toast((e&&e.message)||'Mic stopped.');dictLive=false;syncMicUI()})}
 }
-function micBtn(target,after=''){return R.dict?`<button class="mic" data-act="mic" data-target="${target}" data-after="${after}" aria-label="Speak (voice input)">${svg('mic',24)}</button>`:''}
-const micHint=()=>R.dict?'<p class="sm mute">Tap the red mic and speak. Tap again to stop.</p>':'<p class="sm mute">Tip: on your phone, tap the microphone key on your keyboard to speak instead of typing.</p>';
+async function stopDict(){
+  dictLive=false;syncMicUI();
+  if(R.dict){try{await R.dict.stop()}catch(e){}}
+  dictBtnId=null;dictTargetId=null;
+}
+function micBtn(target,after=''){return `<button class="mic" id="mic_${target}" data-act="mic" data-target="${target}" data-after="${after}" aria-label="Speak (voice input)" title="Tap to start speaking, tap again to stop">${svg('mic',24)}</button>`}
+const micHint=()=>R.dict?'<p class="sm mute">Tap the red mic to speak continuously — pause anytime to think, then tap again when done.</p>':'<p class="sm mute">Tip: tap the red mic (Chrome/Edge or Android app) or use your keyboard microphone key.</p>';
 const AFTER={};
 
 /* ---------- layout ---------- */
 function paintNav(v){
   const act=LEARN.includes(v)?'learn':MORE.includes(v)?'more':v;
   $('#rail').innerHTML=`<div class="brand">${logo()}SpeakUp</div>`+NAV.map(([k,l])=>`<a href="#${k}" class="${k===v?'on':''}">${svg(k)}${l}</a>`).join('')+`<div style="margin-top:auto;padding:10px 8px" id="cloudst"></div>`;
+  $('#mbar').innerHTML=`<div class="brand">${logo()}<span>SpeakUp</span></div><div class="row" style="gap:6px"><a class="btn sm" href="#resume">Resume</a><button class="btn sm" data-act="vcOpen" aria-label="Voice Changer">🎙️</button></div>`;
   $('#tabs').innerHTML=TABS.map(([k,l])=>`<a href="#${k}" class="${k===act?'on':''}">${svg(k==='learn'?'learn':k)}${l}</a>`).join('');
   paintStatus();
 }
-function logo(){return `<svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#e2462b"/><path d="M9 11h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-9l-5 4v-4h-2a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z" fill="#fff"/><path d="M13 17h.01M17 17h.01M21 17h.01" stroke="#e2462b" stroke-width="2.6" stroke-linecap="round"/></svg>`}
+function aiLogoAnim(size=52){return `<svg class="su-anim" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#16212b"/><rect x="30.5" y="8.5" width="24" height="17.5" rx="5.5" fill="#149aa6"/><path d="M48 9.8l6.2-3.2-2.1 7.2z" fill="#149aa6"/><path d="M40 12.2h10.5M43 14.8h7.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".95"/><path d="M16 16.5h26a7 7 0 0 1 7 7v16a7 7 0 0 1-7 7H24l-8.5 6.8 1.9-6.8H16a7 7 0 0 1-7-7v-16a7 7 0 0 1 7-7z" fill="#fff"/><rect x="17.5" y="22" width="7" height="11.8" rx="3.5" fill="#e2462b"/><path d="M15.4 29.2a5.6 5.6 0 0 0 11.2 0M21 34.8v4M17.5 38.8h7" fill="none" stroke="#16212b" stroke-width="1.9" stroke-linecap="round"/><path class="su-w1" d="M26 26.2a5 5 0 0 1 0 5.4" fill="none" stroke="#18aebc" stroke-width="1.5" stroke-linecap="round"/><path class="su-w2" d="M28.4 24.3a7.8 7.8 0 0 1 0 9.2" fill="none" stroke="#18aebc" stroke-width="1.5" stroke-linecap="round"/><rect class="su-b1" x="32.4" y="33" width="2.8" height="7" rx="1.4" fill="#0e7c86"/><rect class="su-b2" x="36.4" y="28.8" width="2.8" height="11.2" rx="1.4" fill="#18aebc"/><rect class="su-b3" x="40.4" y="24.2" width="2.8" height="15.8" rx="1.4" fill="#e2462b"/><path class="su-b3" d="M38.2 26l3.6-4.8 3.6 4.8z" fill="#e2462b"/></svg>`}
+function aiLoadHtml(title,sub='AI is working on your request…',compact=false){
+  if(compact)return `<div class="su-load">${aiLogoAnim(34)}<div><b>${esc(title)}</b><div class="sm mute">${esc(sub)}</div></div></div>`;
+  return `<div class="su-load col">${aiLogoAnim(58)}<div><b>${esc(title)}</b><div class="sm mute">${esc(sub)}</div></div></div>`;
+}
+function aiSlot(el,title,sub='Generating fresh content…',compact=false){
+  if(!el)return;
+  el.innerHTML=`<div class="card" style="margin:10px 0">${aiLoadHtml(title,sub,compact)}</div>`;
+}
+function logo(){return `<svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="suBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1d2b38"/><stop offset="100%" stop-color="#0f171f"/></linearGradient><linearGradient id="suTl" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#22b8c4"/><stop offset="100%" stop-color="#0e7c86"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#suBg)"/><rect x="30.5" y="8.5" width="24" height="17.5" rx="5.5" fill="url(#suTl)"/><path d="M48 9.8l6.2-3.2-2.1 7.2z" fill="url(#suTl)"/><path d="M40 12.2h10.5M43 14.8h7.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".95"/><path d="M16 16.5h26a7 7 0 0 1 7 7v16a7 7 0 0 1-7 7H24l-8.5 6.8 1.9-6.8H16a7 7 0 0 1-7-7v-16a7 7 0 0 1 7-7z" fill="#fff"/><rect x="17.5" y="22" width="7" height="11.8" rx="3.5" fill="#e2462b"/><path d="M19.2 25h3.6M19.2 27.2h3.6" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".55"/><path d="M15.4 29.2a5.6 5.6 0 0 0 11.2 0M21 34.8v4M17.5 38.8h7" fill="none" stroke="#16212b" stroke-width="1.9" stroke-linecap="round"/><path d="M26 26.2a5 5 0 0 1 0 5.4M28.4 24.3a7.8 7.8 0 0 1 0 9.2" fill="none" stroke="#18aebc" stroke-width="1.5" stroke-linecap="round"/><rect x="32.4" y="33" width="2.8" height="7" rx="1.4" fill="#0e7c86"/><rect x="36.4" y="28.8" width="2.8" height="11.2" rx="1.4" fill="#18aebc"/><rect x="40.4" y="24.2" width="2.8" height="15.8" rx="1.4" fill="#e2462b"/><path d="M38.2 26l3.6-4.8 3.6 4.8z" fill="#e2462b"/></svg>`}
 const VIEWS={};
 function route(){const v=(location.hash||'#home').slice(1);const f=VIEWS[v]?v:'home';paintNav(f);VIEWS[f]();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
@@ -355,130 +655,448 @@ const TYPEN={talk:'AI Talk',interview:'Interview',drill:'Speak drill',vocab:'Voc
 const TYPEI={talk:'talk',interview:'interview',drill:'drills',vocab:'vocab',quiz:'quiz',message:'messages',intro:'profile'};
 
 /* ---------- HOME ---------- */
+function resumeListHtml(filterKind){
+  const list=(S.convos||[]).filter(c=>!filterKind||c.kind===filterKind).slice(0,5);
+  if(!list.length)return '';
+  return `<div class="card"><h3>Continue previous ${filterKind==='talk'?'conversations':filterKind==='interview'?'interviews':'conversations'}</h3>${list.map(c=>{
+    const sub=c.kind==='talk'?`${(c.msgs||[]).length} messages`:`Q${Math.min((c.idx||0)+1,(c.qs||[]).length)} of ${(c.qs||[]).length}`;
+    const act=c.kind==='talk'?'talkResume':'ivResume';
+    const delAct=c.kind==='talk'?'talkDelConvo':'ivDelConvo';
+    return `<div class="convo"><div class="meta"><b>${esc(c.title||'Saved session')}</b><span class="sm mute">${c.kind==='talk'?'AI Talk':'Interview'} · ${sub} · ${c.status==='completed'?'Completed':'Paused'} ${ago(c.updatedAt||c.start||Date.now())}</span></div><div class="row"><button class="btn sm p" data-act="${act}" data-id="${esc(c.id)}">Continue</button><button class="btn sm" data-act="${delAct}" data-id="${esc(c.id)}">Remove</button></div></div>`;
+  }).join('')}</div>`;
+}
+function pickWod(){
+  const all=allWords();if(!all.length)return ['articulate','to express ideas clearly','He articulated the design very clearly.'];
+  const td=today();
+  if(S.wod&&S.wod.day===td){const found=all.find(x=>x.w===S.wod.w);if(found)return [found.w,found.m,found.ex]}
+  const seen=new Set(S.seen.vocab||[]);
+  let pool=all.filter(x=>!seen.has(x.w));
+  if(!pool.length)pool=all;
+  const pick=pool[Math.floor(Math.random()*pool.length)];
+  S.wod={day:td,w:pick.w};markSeen('vocab',[pick.w]);saveMeta();
+  return [pick.w,pick.m,pick.ex];
+}
 VIEWS.home=()=>{
   const p=S.profile,tm=dayMins(today()),g=+S.settings.goal||15,pct=Math.min(1,tm/g);
   const hr=new Date().getHours(),greet=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
   const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return d});
   const mx=Math.max(g,...days.map(d=>dayMins(dkey(d))));
-  const wi=Math.floor(Date.now()/864e5)%VOC.length,w=VOC[wi];
+  const w=pickWod();
   const due=nextReminder();const doneToday=tm>0;
   const C=2*Math.PI*42;
-  M(`${!doneToday&&due.passed?`<div class="banner"><div><b>Practice reminder</b><div class="sm">It is past your ${esc(due.passed)} practice time. Five minutes now keeps your streak alive.</div></div><a class="btn p sm" href="#talk">Start talking</a></div>`:''}
+  const remBanner=()=>{
+    if(doneToday||(!due.upcoming&&!due.passed))return '';
+    const ch=S.settings.remChannels||{},tVal=esc(due.upcoming||due.passed);
+    const msg=due.upcoming
+      ?`<b>${due.minsLeft} min until your ${esc(due.upcoming)} practice</b><div class="sm">Configured ${due.lead}-min reminder — you haven't practised yet today.</div>`
+      :`<b>Practice reminder</b><div class="sm">It is past your ${esc(due.passed)} practice time. Five minutes now keeps your streak alive.</div>`;
+    const chBtns=(ch.whatsapp?`<button class="btn sm" data-act="remSend" data-ch="whatsapp" data-t="${tVal}">WhatsApp</button>`:'')+(ch.sms?`<button class="btn sm" data-act="remSend" data-ch="sms" data-t="${tVal}">SMS</button>`:'')+(ch.email?`<button class="btn sm" data-act="remSend" data-ch="email" data-t="${tVal}">Email</button>`:'');
+    return `<div class="banner"><div>${msg}</div><div class="row"><a class="btn p sm" href="#talk">Start talking</a>${chBtns}</div></div>`;
+  };
+  const resBanner=()=>{
+    const r=S.resume||{};
+    const fTxt=(r.focuses||[]).map(focusLabel).join(', ');
+    if(r.text)return `<div class="card" style="background:linear-gradient(135deg,var(--card),color-mix(in srgb,var(--tl2) 45%,var(--card)))"><div class="row" style="justify-content:space-between"><div><span class="pill">Active Resume</span> <b style="margin-left:6px">${esc(r.fileName||'Saved resume')}</b><div class="sm mute" style="margin-top:4px">${fTxt?'Focus: '+esc(fTxt):'Ready for AI analysis & resume Q&A'}</div></div><div class="row"><a class="btn sm t" href="#resume">Ask AI / Analyze</a><a class="btn sm p" href="#interview">Mock Interview</a></div></div></div>`;
+    return `<div class="banner" style="background:var(--tl2)"><div><b>Upload your resume for personalized coaching</b><div class="sm">Get AI resume analysis, set your main career focus, and ask AI questions against your resume.</div></div><a class="btn t sm" href="#resume">Upload Resume</a></div>`;
+  };
+  M(`${remBanner()}
   <div class="hero">
-    <div class="hcard"><p class="mute sm" style="margin:0">${greet}${p.name?', '+esc(p.name):''}</p><h1>Let's speak English with confidence today.</h1>
-    <div class="row" style="margin-top:14px"><a class="btn p" href="#talk">${svg('talk')}Start AI talk</a><a class="btn" href="#interview" style="background:transparent;color:var(--bg);border-color:light-dark(#3a4651,#c9d1d8)">Interview practice</a></div></div>
+    <div class="hcard"><p class="mute sm" style="margin:0">${greet}${p.name?', '+esc(p.name):''}</p><h1>Speak with confidence at work and in your career.</h1>
+    <div class="row" style="margin-top:14px"><a class="btn p" href="#talk">${svg('talk')}Office AI Talk</a><a class="btn" href="#resume" style="background:transparent;color:var(--bg);border-color:light-dark(#3a4651,#c9d1d8)">${svg('resume')}Resume & Q&A</a><a class="btn" href="#interview" style="background:transparent;color:var(--bg);border-color:light-dark(#3a4651,#c9d1d8)">Interview</a></div></div>
     <div class="card" style="margin:0"><div class="ring"><svg width="104" height="104" viewBox="0 0 104 104" role="img" aria-label="${tm} of ${g} minutes today"><circle cx="52" cy="52" r="42" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="52" cy="52" r="42" fill="none" stroke="var(--acc)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}" transform="rotate(-90 52 52)"/><text x="52" y="50" text-anchor="middle" font-size="24" font-weight="800" fill="var(--ink)">${tm}</text><text x="52" y="68" text-anchor="middle" font-size="12" fill="var(--mute)">of ${g} min</text></svg>
-    <div><h3>Today's goal</h3><p class="sm mute">${tm>=g?'Goal reached — great work!':`${g-tm} more minutes to reach your daily goal.`}</p><a class="btn sm" href="#reminders">Change goal</a></div></div></div>
+    <div><h3>Today's goal</h3><p class="sm mute">${tm>=g?'Goal reached — great work!':`${g-tm} more minutes to reach your daily goal.`}</p><a class="btn sm" href="#reminders">Reminders & goal</a></div></div></div>
   </div>
+  ${resBanner()}
+  ${resumeListHtml()}
   <div class="stats" style="margin-bottom:14px"><div class="stat"><b>${streak()}🔥</b><span>day streak</span></div><div class="stat"><b>${S.history.length}</b><span>sessions done</span></div><div class="stat"><b>${avgScore()??'–'}</b><span>avg. score (last 10)</span></div></div>
   <div class="g2">
     <div class="card"><h3>Last 7 days</h3><div class="bars">${days.map(d=>{const m=dayMins(dkey(d));return `<div class="bar ${dkey(d)===today()?'today':''}"><span>${m||''}</span><i style="height:${Math.max(3,m/mx*90)}%"></i><span>${d.toLocaleDateString([], {weekday:'short'}).slice(0,2)}</span></div>`}).join('')}</div><p class="sm mute" style="margin-top:8px">Minutes practised per day.</p></div>
     <div class="card wod"><p class="sm mute" style="margin:0">Word of the day</p><h2 style="margin:4px 0">${esc(w[0])}</h2><p>${esc(w[1])}</p><p class="mute"><i>"${esc(w[2])}"</i></p><div class="row"><button class="btn sm" data-act="say" data-text="${esc(w[0]+'. '+w[2])}">${svg('play',16)}Listen</button><a class="btn sm" href="#vocab">Review words</a></div></div>
   </div>
-  <h2 style="margin-top:10px">Practise</h2>
-  <div class="grid">${[['talk','AI conversation','Role-play office situations with instant corrections'],['interview','Interview prep','Questions built from your experience'],['drills','Speak drills','Pronunciation for Tamil speakers & shadowing'],['vocab','Vocabulary','Flashcards with spaced repetition'],['quiz','Quiz & tests','Grammar, AI quizzes and weekly test'],['messages','Email, WhatsApp, SMS','Write professional messages with AI'],['history','History & progress','Every session, score and mistake'],['profile','My experience','Set details used for interviews']].map(([k,t,d],i)=>`<a class="tile" href="#${k}"><div class="ico ${i%2?'t':''}">${svg(k)}</div><b>${t}</b><span>${d}</span></a>`).join('')}</div>
-  ${!S.profile.projects?`<div class="banner" style="margin-top:14px;background:var(--tl2)"><div><b>Add your work experience</b><div class="sm">Interview questions and model answers get much better when the app knows your projects and tech stack.</div></div><a class="btn t sm" href="#profile">Set up profile</a></div>`:''}`);
+  <h2 style="margin-top:10px">Quick Practice</h2>
+  <div class="grid">${[['talk','AI conversation','Stand-ups, client calls & office role-plays'],['resume','Resume & Focus','Upload resume, set focus, analyze & ask AI'],['interview','Interview prep','Dynamic non-repeating questions from your resume'],['drills','Speak drills','Pronunciation, AI drills & office phrases'],['vocab','Vocabulary','Unlimited AI workplace words & flashcards'],['quiz','Quiz & tests','Non-repeating grammar, vocab & AI quizzes'],['messages','Email, WhatsApp, SMS','Write & send polished work messages'],['reminders','Reminders & alerts','20-min Email, WhatsApp, SMS & phone alerts']].map(([k,t,d],i)=>`<a class="tile" href="#${k}"><div class="ico ${i%2?'t':''}">${svg(k)}</div><b>${t}</b><span>${d}</span></a>`).join('')}</div>`);
 };
-VIEWS.learn=()=>{M(`<h1>Learn</h1><p class="mute">Short daily practice builds fluency faster than long weekly sessions.</p><div class="grid">${[['drills','Speak drills','Pronunciation, shadowing and office phrases'],['vocab','Vocabulary','Flashcards, word of the day, add your own words'],['quiz','Quiz & tests','Grammar quiz, AI quiz on any topic, weekly test']].map(([k,t,d])=>`<a class="tile" href="#${k}"><div class="ico">${svg(k)}</div><b>${t}</b><span>${d}</span></a>`).join('')}</div>`)};
-VIEWS.more=()=>{M(`<h1>More</h1><div class="grid">${[['messages','Email, WhatsApp & SMS','Write and send professional messages'],['reminders','Reminders & goal','Daily practice times on your phone calendar'],['history','History & progress','Review all past activity'],['profile','My profile','Experience details and settings']].map(([k,t,d])=>`<a class="tile" href="#${k}"><div class="ico t">${svg(k)}</div><b>${t}</b><span>${d}</span></a>`).join('')}</div><div class="card" style="margin-top:14px"><div id="cloudst"></div><p class="sm mute" style="margin:8px 0 0">${window.SpeakupAuth?'AI: Google Gemini through your free Firebase project. Your data is saved to your Google account and syncs between the website and the Android app.':'AI features run through your Claude account — no subscription or API key needed.'}</p></div>`);paintStatus()};
+VIEWS.learn=()=>{M(`<h1>Learn</h1><p class="mute">Short daily practice builds fluency faster than long weekly sessions.</p><div class="grid">${[['drills','Speak drills','Pronunciation, shadowing, AI drills and office phrases'],['vocab','Vocabulary','Flashcards, word of the day, generate unlimited AI words'],['quiz','Quiz & tests','Non-repeating grammar quiz, AI quiz on any topic, weekly test']].map(([k,t,d])=>`<a class="tile" href="#${k}"><div class="ico">${svg(k)}</div><b>${t}</b><span>${d}</span></a>`).join('')}</div>`)};
+VIEWS.more=()=>{M(`<h1>More</h1><div class="grid">${[['interview','Interview prep','Mock interviews tailored to your resume & stack'],['messages','Email, WhatsApp & SMS','Write and send professional messages'],['reminders','Reminders & goal','20-min Email, WhatsApp, SMS & phone reminders'],['history','History & progress','Review all past activity & continue talks'],['profile','My profile','Experience details, AI Voice Changer & settings']].map(([k,t,d])=>`<a class="tile" href="#${k}"><div class="ico t">${svg(k)}</div><b>${t}</b><span>${d}</span></a>`).join('')}</div><div class="card" style="margin-top:14px"><div id="cloudst"></div><p class="sm mute" style="margin:8px 0 0">${window.SpeakupAuth?'AI: Google Gemini through your free Firebase project. Your data is saved to your Google account and syncs between the website and the Android app.':'AI features run through your Claude account — no subscription or API key needed.'}</p></div>`);paintStatus()};
 
 /* ---------- TALK ---------- */
 let T=null;
+function persistT(){if(!T)return;T.kind='talk';T.title=T.sc&&T.sc.t||'AI Conversation';T.status=T.report?'completed':'paused';saveConvo(T)}
 VIEWS.talk=()=>{
   if(T&&T.msgs.length)return talkRender();
-  M(`<h1>AI conversation</h1><p class="mute">Pick a situation. The AI plays the other person, keeps the talk going, and gently corrects your English after each message.</p>
-  <div class="grid">${SCN.map(s=>`<button class="tile" data-act="talkStart" data-id="${s.id}"><div class="ico">${svg('talk')}</div><b>${s.t}</b><span>${s.d}</span></button>`).join('')}</div>
+  const allScn=[...SCN,...(S.dynScn||[])];
+  M(`<div class="row" style="justify-content:space-between"><h1>AI conversation</h1><button class="btn sm" data-act="vcOpen">🎙️ Voice Changer</button></div>
+  <p class="mute">Pick any situation or generate fresh ones. Your conversation auto-saves after every turn so you can close the app or skip and continue days later.</p>
+  ${resumeListHtml('talk')}
+  <div class="row" style="margin-bottom:12px"><button class="btn t" data-act="talkGenScn">✨ Generate fresh scenarios (AI)</button></div>
+  <div id="scnGrid" class="grid">${allScn.map(s=>`<button class="tile" data-act="talkStart" data-id="${esc(s.id)}"><div class="ico">${svg('talk')}</div><b>${esc(s.t)}</b><span>${esc(s.d)}</span></button>`).join('')}</div>
   <div class="card" style="margin-top:14px"><h3>Your own situation</h3><label for="cust">Describe who the AI should be</label><input id="cust" placeholder="e.g. A team lead asking why I want to switch teams"><div class="row" style="margin-top:10px"><button class="btn p" data-act="talkStart" data-id="custom">Start custom talk</button></div></div>`);
 };
-async function talkStart(id){
-  const sc=id==='custom'?{id:'custom',t:'Custom: '+($('#cust').value||'conversation'),r:$('#cust').value||'a friendly conversation partner'}:SCN.find(s=>s.id===id);
-  if(id==='custom'&&!$('#cust').value.trim())return toast('Describe the situation first.');
-  T={sc,msgs:[],start:Date.now(),busy:true,corr:[]};talkRender();
-  try{const j=await aiJSON(talkSys()+'\n\nStart the conversation now with a natural opening line in your role (1-2 sentences, ending with a question). Use the JSON format with correction null.');T.msgs.push({role:'assistant',content:j.reply||'Hello! Shall we begin?'})}
-  catch(e){T.msgs.push({role:'assistant',content:'Hi! '+ (sc.id==='standup'?'Can you give us your update — what did you do yesterday?':'How are you doing today?'),err:aiErr(e)})}
-  T.busy=false;talkRender();
+async function talkGenScn(){
+  const g=$('#scnGrid');
+  if(g)g.insertAdjacentHTML('afterbegin',`<div class="tile" style="grid-column:1/-1;cursor:default">${aiLoadHtml('Creating fresh scenarios…','New scenarios will appear right here',true)}</div>`);
+  try{
+    const avoid=[...SCN,...(S.dynScn||[]),...(S.seen.scenarios||[])].slice(-25).map(s=>typeof s==='string'?s:s.t).join(', ');
+    const j=await aiJSON(`Create 4 brand-new spoken English workplace/job-interview role-play scenarios for this learner. ${P()}\nAvoid repeating these titles: ${avoid}.\nReturn JSON {"scenarios":[{"t":"short title","d":"1-line description","r":"detailed AI role description"}]}`);
+    const fresh=(j.scenarios||[]).filter(x=>x&&x.t&&x.r).map(x=>({id:'dyn_'+uid(),t:x.t,d:x.d||'AI-generated scenario',r:x.r}));
+    if(!fresh.length)throw{code:'parse'};
+    S.dynScn=[...fresh,...(S.dynScn||[])].slice(0,16);
+    markSeen('scenarios',fresh.map(x=>x.t));
+    saveMeta();toast('Added '+fresh.length+' fresh scenarios!');
+  }catch(e){toast(aiErr(e))}
+  VIEWS.talk();
 }
-const talkSys=()=>`You are an English speaking coach doing a role-play. Your role: ${T.sc.r}. ${P()}
-Rules: stay in role; use simple, natural, professional English; keep every reply short (1-3 sentences); always end with one question so the learner keeps speaking. Also check the learner's LATEST message for grammar, word choice, and Indian-English expressions that may confuse global listeners.
-Return JSON: {"reply":"your in-role reply","correction":null or {"better":"natural corrected version of the learner's whole message","note":"why, max 20 words, simple words"}}. Give a correction only if there is a real mistake or a clearly more natural phrasing.`;
+async function talkStart(id){
+  const allScn=[...SCN,...(S.dynScn||[])];
+  const sc=id==='custom'?{id:'custom',t:'Custom: '+($('#cust').value||'conversation'),r:$('#cust').value||'a friendly conversation partner'}:allScn.find(s=>s.id===id);
+  if(id==='custom'&&!$('#cust').value.trim())return toast('Describe the situation first.');
+  T={id:uid(),kind:'talk',sc,msgs:[],start:Date.now(),updatedAt:Date.now(),busy:true,corr:[],status:'paused'};
+  talkRender();
+  try{const j=await aiJSON(talkSys()+'\n\nStart the conversation now with a natural opening line in your role, ending with a question so the learner starts speaking. Use the JSON format with correction null.');T.msgs.push({role:'assistant',content:j.reply||'Hello! Shall we begin?'})}
+  catch(e){T.msgs.push({role:'assistant',content:'Hi! '+(sc.id==='standup'?'Can you give us your update — what did you do yesterday?':'How are you doing today?'),err:aiErr(e)})}
+  T.busy=false;persistT();talkRender();
+}
+const talkSys=()=>{
+  const depth=S.settings.replyDepth==='concise'?'Keep your reply brief (1-3 sentences).':'Respond naturally and engagingly (as detailed as the conversation needs, without cutting short).';
+  return `You are an English speaking & communication coach doing a realistic role-play. Your role: ${T.sc.r}. ${P()}
+Rules: stay in role; use clear, natural, professional English; ${depth} Always end with an open question or prompt so the learner keeps speaking. Also check the learner's LATEST message for grammar, word choice, clarity, and phrasing that may confuse global listeners.
+Return JSON: {"reply":"your in-role reply","correction":null or {"better":"natural corrected version of the learner's whole message","note":"clear explanation of why and how to sound more natural"}}. Give a correction only if there is a real mistake or a clearly more natural phrasing.`;
+};
 function talkRender(){
-  M(`<div class="row" style="justify-content:space-between"><div><p class="sm mute" style="margin:0">AI conversation</p><h2 style="margin:0">${esc(T.sc.t)}</h2></div><div class="row"><button class="btn sm" data-act="talkEnd" ${T.msgs.length<3||T.busy?'disabled':''}>Finish & get score</button><button class="btn sm" data-act="talkQuit">Exit</button></div></div>
-  <div class="chat" id="chat">${T.msgs.map((m,i)=>m.role==='assistant'?`<div class="msg ai">${esc(m.content)}<br><button class="say" data-act="say" data-text="${esc(m.content)}">▶ Listen</button>${m.err?`<div class="sm" style="color:var(--acc)">${esc(m.err)}</div>`:''}</div>`:`<div class="msg me">${esc(m.content)}</div>${m.corr?`<div class="corr"><b>Better:</b> ${esc(m.corr.better)}<br><span class="mute">${esc(m.corr.note||'')}</span> <button class="say" data-act="say" data-text="${esc(m.corr.better)}">▶ Say it</button></div>`:''}`).join('')}${T.busy?'<div class="msg ai"><span class="spin"></span></div>':''}</div>
+  M(`<div class="row" style="justify-content:space-between;margin-bottom:6px"><div class="row"><button class="btn sm" data-act="talkPause" title="Save and go back">← Back</button><div><p class="sm mute" style="margin:0">AI conversation · auto-saved</p><h2 style="margin:0">${esc(T.sc.t)}</h2></div></div><div class="row"><button class="btn sm" data-act="vcOpen" title="Change AI voice">🎙️ Voice</button><button class="btn sm p" data-act="talkEnd" ${T.msgs.length<3||T.busy?'disabled':''}>Finish & score</button></div></div>
+  <div class="chat" id="chat">${T.msgs.map((m,i)=>m.role==='assistant'?`<div class="msg ai">${esc(m.content)}<br><button class="say" data-act="say" data-text="${esc(m.content)}">▶ Listen</button>${m.err?`<div class="sm" style="color:var(--acc)">${esc(m.err)}</div>`:''}</div>`:`<div class="msg me">${esc(m.content)}</div>${m.corr?`<div class="corr"><b>Better:</b> ${esc(m.corr.better)}<br><span class="mute">${esc(m.corr.note||'')}</span> <button class="say" data-act="say" data-text="${esc(m.corr.better)}">▶ Say it</button></div>`:''}`).join('')}${T.busy?`<div class="msg ai">${aiLoadHtml('AI coach is thinking…','Preparing reply & feedback',true)}</div>`:''}</div>
   ${T.report?talkReport():`<div class="composer"><textarea id="tin" placeholder="Speak or type your reply…" rows="2"></textarea>${micBtn('tin')}<button class="send" data-act="talkSend" aria-label="Send">${svg('send',22)}</button></div>${micHint()}`}`);
   const c=$('#chat');if(c)c.scrollTop=c.scrollHeight;
   const ti=$('#tin');if(ti)ti.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();talkSend()}});
+  syncMicUI();
 }
 async function talkSend(){
-  const ti=$('#tin');const text=ti.value.trim();if(!text||T.busy)return;
-  if(R.dict&&dictBtn)try{await R.dict.stop()}catch(e){}
-  T.msgs.push({role:'user',content:text});T.busy=true;talkRender();
-  const conv=[{role:'user',content:talkSys()+'\n\nBegin.'},...T.msgs.map((m,i)=>({role:m.role,content:m.role==='assistant'?m.content:m.content}))];
+  const ti=$('#tin');const text=ti?ti.value.trim():'';if(!text||T.busy)return;
+  await stopDict();dictBase='';
+  T.msgs.push({role:'user',content:text});T.report=null;T.busy=true;persistT();talkRender();
+  const conv=[{role:'user',content:talkSys()+'\n\nBegin.'},...T.msgs.map(m=>({role:m.role,content:m.content}))];
   conv[conv.length-1]={role:'user',content:text+'\n\n(Reply in the JSON format described at the start.)'};
   const fixed=[];conv.forEach(m=>{if(fixed.length&&fixed[fixed.length-1].role===m.role)fixed[fixed.length-1].content+='\n'+m.content;else fixed.push({...m})});
   try{const t=await aiText(fixed);const j=parseJ(t)||{reply:t};const u=T.msgs[T.msgs.length-1];if(j.correction&&j.correction.better)u.corr=j.correction;T.msgs.push({role:'assistant',content:j.reply||'Could you tell me more?'})}
   catch(e){T.msgs.push({role:'assistant',content:'(Could not reach the AI.)',err:aiErr(e)})}
-  T.busy=false;talkRender();
+  T.busy=false;persistT();talkRender();
 }
 async function talkEnd(){
+  await stopDict();
   T.busy=true;talkRender();
   const tr=T.msgs.map(m=>(m.role==='user'?'LEARNER: ':'PARTNER: ')+m.content).join('\n');
   let j;
-  try{j=await aiJSON(`You are an English speaking examiner. ${P()}\nScenario: ${T.sc.t}.\nTranscript:\n${tr}\n\nEvaluate ONLY the learner's English. Return JSON: {"fluency":0-100,"grammar":0-100,"vocabulary":0-100,"overall":0-100,"summary":"2 sentences, encouraging and honest","mistakes":[{"you":"exact learner phrase","better":"corrected"}] (max 6),"phrases":["3-5 useful phrases for this situation"],"next":"one specific thing to practise next"}`)}
-  catch(e){const n=T.msgs.filter(m=>m.corr).length,u=T.msgs.filter(m=>m.role==='user').length;const g=Math.max(40,100-Math.round(n/u*50));j={fluency:null,grammar:g,vocabulary:null,overall:g,summary:'AI scoring was unavailable, so this score is based on how many messages needed corrections.',mistakes:T.msgs.filter(m=>m.corr).map(m=>({you:m.content,better:m.corr.better})),phrases:[],next:'Keep practising daily.'}}
-  T.report=j;T.busy=false;
-  logH('talk',T.sc.t,j.overall,mins(T.start),{report:j,transcript:T.msgs.map(m=>({r:m.role,c:m.content,b:m.corr&&m.corr.better}))});
+  try{j=await aiJSON(`You are an English speaking examiner. ${P()}\nScenario: ${T.sc.t}.\nTranscript:\n${tr}\n\nEvaluate ONLY the learner's English. Return JSON: {"fluency":0-100,"grammar":0-100,"vocabulary":0-100,"overall":0-100,"summary":"2-4 encouraging and honest sentences","mistakes":[{"you":"exact learner phrase","better":"corrected"}] (max 8),"phrases":["3-6 useful phrases for this situation"],"next":"specific next practice advice"}`)}
+  catch(e){const n=T.msgs.filter(m=>m.corr).length,u=Math.max(1,T.msgs.filter(m=>m.role==='user').length);const g=Math.max(40,100-Math.round(n/u*50));j={fluency:null,grammar:g,vocabulary:null,overall:g,summary:'AI scoring was unavailable, so this score is based on how many messages needed corrections.',mistakes:T.msgs.filter(m=>m.corr).map(m=>({you:m.content,better:m.corr.better})),phrases:[],next:'Keep practising daily.'}}
+  T.report=j;T.busy=false;persistT();
+  logH('talk',T.sc.t,j.overall,mins(T.start),{convoId:T.id,sc:T.sc,report:j,transcript:T.msgs.map(m=>({r:m.role,c:m.content,b:m.corr&&m.corr.better,corr:m.corr||null}))});
   talkRender();toast('Session saved to history');
 }
 function scoreBox(o){return `<div class="score">${o.map(([l,v])=>`<div><b>${v==null?'–':Math.round(v)}</b><span class="sm mute">${l}</span></div>`).join('')}</div>`}
 function talkReport(){const j=T.report;return `<div class="card" style="margin-top:14px"><h2>Your session report</h2>${scoreBox([['Overall',j.overall],['Fluency',j.fluency],['Grammar',j.grammar],['Vocabulary',j.vocabulary]])}<p>${esc(j.summary)}</p>
 ${(j.mistakes||[]).length?`<h3>Fix these</h3>${j.mistakes.map(m=>`<div class="sent"><div class="mute sm">You said: ${esc(m.you)}</div><div class="tx">${esc(m.better)}</div><button class="say" data-act="say" data-text="${esc(m.better)}">▶ Listen</button></div>`).join('')}`:''}
-${(j.phrases||[]).length?`<h3>Useful phrases</h3><ul class="clean">${j.phrases.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}<p><b>Next:</b> ${esc(j.next||'')}</p><div class="row"><button class="btn p" data-act="talkQuit">New conversation</button><a class="btn" href="#history">View history</a></div></div>`}
+${(j.phrases||[]).length?`<h3>Useful phrases</h3><ul class="clean">${j.phrases.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}<p><b>Next:</b> ${esc(j.next||'')}</p><div class="row"><button class="btn p" data-act="talkContinue">Keep talking</button><button class="btn" data-act="talkQuit">New conversation</button><a class="btn" href="#history">View history</a></div></div>`}
+
+/* ---------- RESUME UPLOAD, ANALYSIS, FOCUS & AI Q&A ---------- */
+let RES_FILE=null,RES_BUSY=false;
+async function extractDocxText(buf){
+  const u8=new Uint8Array(buf),dv=new DataView(buf);
+  let eocd=-1;
+  for(let i=u8.length-22;i>=Math.max(0,u8.length-65557);i--){
+    if(dv.getUint32(i,true)===0x06054b50){eocd=i;break}
+  }
+  if(eocd<0)throw new Error('Invalid DOCX');
+  const cdCount=dv.getUint16(eocd+10,true);
+  let p=dv.getUint32(eocd+16,true);
+  for(let k=0;k<cdCount&&p+46<=u8.length;k++){
+    if(dv.getUint32(p,true)!==0x02014b50)break;
+    const method=dv.getUint16(p+10,true),csize=dv.getUint32(p+20,true);
+    const nlen=dv.getUint16(p+28,true),elen=dv.getUint16(p+30,true),clen=dv.getUint16(p+32,true);
+    const lhof=dv.getUint32(p+42,true);
+    const name=new TextDecoder().decode(u8.subarray(p+46,p+46+nlen));
+    p+=46+nlen+elen+clen;
+    if(name==='word/document.xml'){
+      const lhN=dv.getUint16(lhof+26,true),lhE=dv.getUint16(lhof+28,true);
+      const start=lhof+30+lhN+lhE;
+      const slice=u8.subarray(start,start+csize);
+      let xml='';
+      if(method===0){xml=new TextDecoder().decode(slice)}
+      else if(method===8&&typeof DecompressionStream!=='undefined'){
+        const ds=new DecompressionStream('deflate-raw');
+        const stream=new Blob([slice]).stream().pipeThrough(ds);
+        xml=await new Response(stream).text();
+      }else{throw new Error('Unsupported DOCX compression')}
+      const doc=new DOMParser().parseFromString(xml,'text/xml');
+      const paras=[...doc.getElementsByTagNameNS('*','p')].map(el=>el.textContent.trim()).filter(Boolean);
+      return paras.join('\n')||doc.documentElement.textContent.trim();
+    }
+  }
+  throw new Error('No document.xml found');
+}
+function fileToBase64(file){
+  return new Promise((res,rej)=>{
+    const r=new FileReader();
+    r.onload=()=>{const s=String(r.result||'');res(s.slice(s.indexOf(',')+1))};
+    r.onerror=rej;
+    r.readAsDataURL(file);
+  });
+}
+async function readResumeFile(file){
+  if(!file)return;
+  if(file.size>10*1024*1024)return toast('Please choose a file under 10 MB.');
+  const name=file.name||'resume',ext=(name.split('.').pop()||'').toLowerCase();
+  S.resume.fileName=name;
+  S.resume.updatedAt=Date.now();
+  RES_FILE=null;
+  if(['txt','md','csv','json'].includes(ext)||/^text\//.test(file.type)){
+    S.resume.text=(await file.text()).trim();
+    saveResume();toast('Loaded "'+name+'"');VIEWS.resume();return;
+  }
+  if(ext==='docx'){
+    try{
+      S.resume.text=await extractDocxText(await file.arrayBuffer());
+      saveResume();toast('Extracted text from "'+name+'"');VIEWS.resume();return;
+    }catch(e){toast('Could not read DOCX — try PDF or paste your resume text.');return}
+  }
+  if(ext==='pdf'||file.type==='application/pdf'||/^image\//.test(file.type)){
+    const mime=ext==='pdf'?'application/pdf':(file.type||'image/png');
+    RES_FILE={name,mimeType:mime,data:await fileToBase64(file)};
+    saveResume();
+    toast('Uploaded "'+name+'" — analyzing now…');
+    VIEWS.resume();
+    await resAnalyze();
+    return;
+  }
+  toast('Unsupported format. Upload PDF, DOCX, TXT, or an image.');
+}
+function syncResInputs(){
+  if(!S.resume)S.resume=JSON.parse(JSON.stringify(DEF.resume));
+  const ta=$('#res_txt'),cf=$('#res_cf'),tr=$('#res_tr');
+  if(ta)S.resume.text=ta.value;
+  if(cf)S.resume.customFocus=cf.value.trim();
+  if(tr)S.resume.targetRole=tr.value.trim();
+}
+function resAnalysisHtml(a){
+  if(!a)return '';
+  return `<div class="card" style="margin-top:12px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Resume Analysis</h2><div class="row"><button class="btn sm t" data-act="resSyncProfile">Apply to My Profile</button><button class="btn sm p" data-act="resStartIv">Mock Interview</button><button class="btn sm" data-act="resStartTalk">Office Role-Play</button></div></div>
+  ${scoreBox([['Overall',a.overall],['Clarity',a.clarity],['Impact',a.impact],['Focus Fit',a.focusFit]])}
+  <p>${esc(a.summary||'')}</p>
+  ${(a.strengths||[]).length?`<h3>Key Strengths</h3><ul class="clean">${a.strengths.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  ${(a.gaps||[]).length?`<h3>Gaps & What to Improve for Your Focus</h3><ul class="clean">${a.gaps.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  ${(a.rewrites||[]).length?`<h3>Stronger Ways to Say & Write This</h3>${a.rewrites.map(x=>`<div class="sent"><div class="tx">${esc(x)}</div><button class="say" data-act="say" data-text="${esc(x)}">▶ Listen</button></div>`).join('')}`:''}
+  ${a.nextStep?`<div class="banner" style="background:var(--tl2);margin:12px 0 0"><div><b>Recommended next step</b><div class="sm">${esc(a.nextStep)}</div></div></div>`:''}</div>`;
+}
+VIEWS.resume=()=>{
+  const r=S.resume=S.resume||JSON.parse(JSON.stringify(DEF.resume));
+  const focuses=Array.isArray(r.focuses)&&r.focuses.length?r.focuses:['job_interview'];
+  const wc=r.text?words(r.text).length:0;
+  M(`<div class="row" style="justify-content:space-between"><h1>Resume & Career Focus</h1><button class="btn sm" data-act="vcOpen">🎙️ Voice Changer</button></div>
+  <p class="mute">Upload your resume, choose your main focus, get a clear AI analysis, and ask AI questions directly against your resume.</p>
+  <div class="card">
+    <div class="row" style="justify-content:space-between;margin-bottom:8px"><h3 style="margin:0">1. Upload or paste your resume</h3>${r.fileName||r.text?`<button class="btn sm" data-act="resClear">Clear</button>`:''}</div>
+    <label class="dropzone" for="res_file">
+      <b>${r.fileName?'📄 '+esc(r.fileName):'Tap to upload your resume'}</b>
+      <span class="sm mute">${r.text?wc+' words loaded · tap to replace':'Supports PDF, DOCX, TXT, or resume screenshot (PNG/JPG)'}</span>
+      <input id="res_file" type="file" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/*" hidden>
+    </label>
+    <details ${r.text&&!r.analysis?'open':''} style="margin-top:8px"><summary class="sm" style="font-weight:700;cursor:pointer;padding:6px 0">${r.text?'View / edit extracted resume text ('+wc+' words)':'Or paste resume text manually'}</summary>
+      <textarea id="res_txt" rows="6" placeholder="Paste your resume content here…">${esc(r.text||'')}</textarea>
+    </details>
+  </div>
+
+  <div class="card">
+    <h3>2. What is your main focus right now?</h3>
+    <p class="sm mute">Pick one or more goals so the AI analyzes your resume and asks questions tailored to what matters most to you.</p>
+    <div class="focus-grid">${FOCUS_OPTS.map(([k,t,d])=>`<button type="button" class="fopt ${focuses.includes(k)?'on':''}" data-act="resToggleFocus" data-k="${k}"><div><b>${t}</b><span>${d}</span></div></button>`).join('')}</div>
+    <div class="g2" style="margin-top:10px">
+      <div><label for="res_tr">Target role / company (optional)</label><input id="res_tr" placeholder="e.g. Senior Backend Engineer at product company" value="${esc(r.targetRole||S.profile.target||'')}"></div>
+      <div><label for="res_cf">Extra focus note (optional)</label><input id="res_cf" placeholder="e.g. Client demos, leadership answers, career gap" value="${esc(r.customFocus||'')}"></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn p" data-act="resAnalyze">Analyze Resume for My Focus</button>
+      ${r.text?`<button class="btn t" data-act="resSyncProfile">Update My Profile from Resume</button>`:''}
+    </div>
+  </div>
+
+  <div id="resOut">${resAnalysisHtml(r.analysis)}</div>
+
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><h3 style="margin:0">3. Ask AI against your resume</h3>${(r.chat||[]).length?`<button class="btn sm" data-act="resChatClear">Clear chat</button>`:''}</div>
+    <p class="sm mute">Ask anything about your resume, how to explain a project in clear English, or ask the AI to quiz you from your experience.</p>
+    <div class="chips" style="margin-bottom:10px">
+      ${['Ask me 3 tough questions from my resume','Explain my top project in simple spoken English','How should I introduce myself from this resume?','Which weak points might recruiters ask about?','Rewrite my bullet points with stronger impact'].map(q=>`<button class="chip" data-act="resQuickQ" data-q="${esc(q)}">${esc(q)}</button>`).join('')}
+    </div>
+    <div class="chat" id="resChat" style="min-height:140px;max-height:46dvh">
+      ${(r.chat||[]).length?(r.chat||[]).map(m=>m.role==='assistant'?`<div class="msg ai">${esc(m.content)}<br><button class="say" data-act="say" data-text="${esc(m.content)}">▶ Listen</button></div>`:`<div class="msg me">${esc(m.content)}</div>`).join(''):`<div class="msg ai">Upload or paste your resume above, pick your main focus, and ask me anything about your resume!</div>`}
+      ${RES_BUSY?`<div class="msg ai">${aiLoadHtml('Analyzing your resume…','Reading your experience and preparing an answer',true)}</div>`:''}
+    </div>
+    <div class="composer" style="position:static;background:none;margin-top:8px"><textarea id="res_q" rows="2" placeholder="Ask a question about your resume or focus…"></textarea>${micBtn('res_q')}<button class="send" data-act="resAsk" aria-label="Ask AI">${svg('send',22)}</button></div>
+    ${micHint()}
+  </div>`);
+  const fIn=$('#res_file');if(fIn)fIn.addEventListener('change',e=>{if(e.target.files&&e.target.files[0])readResumeFile(e.target.files[0])});
+  const ta=$('#res_txt');if(ta)ta.addEventListener('input',()=>{S.resume.text=ta.value;saveLocal()});
+  const rq=$('#res_q');if(rq)rq.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();resAsk()}});
+  const rc=$('#resChat');if(rc)rc.scrollTop=rc.scrollHeight;
+  syncMicUI();
+};
+async function resAnalyze(){
+  syncResInputs();
+  const r=S.resume;
+  if(!r.text.trim()&&!RES_FILE)return toast('Upload a resume file or paste your resume text first.');
+  const fList=(r.focuses||[]).map(focusLabel).join(', ');
+  const out=$('#resOut');
+  aiSlot(out,'Analyzing your resume…','Reviewing strengths, gaps, and '+ (fList||'your focus'),false);
+  if(out)out.scrollIntoView({behavior:'smooth',block:'nearest'});
+  const prompt=`You are an expert career coach and spoken-English mentor.
+Analyze the user's resume specifically for their chosen MAIN FOCUS: ${fList||'Job & Office Communication'}${r.customFocus?' ('+r.customFocus+')':''}.
+Target role/company: ${r.targetRole||S.profile.target||'not specified'}.
+${r.text?'Resume text:\n"""'+r.text.slice(0,12000)+'"""':'Read the attached resume document carefully and extract its full plain text.'}
+
+Return ONLY valid JSON:
+{
+  "extractedText": "full clean plain text extracted from the resume (keep all roles, projects, skills, achievements)",
+  "profile": {"role":"current/latest job title","years":"years of experience as number string","company":"latest company","domain":"industry domain","stack":"comma-separated skills/tech","projects":"top 2-3 projects, one per line","achievements":"top measurable achievements"},
+  "overall": 0-100,
+  "clarity": 0-100,
+  "impact": 0-100,
+  "focusFit": 0-100,
+  "summary": "2-4 clear sentences summarizing how strong this resume is for their main focus",
+  "strengths": ["3-5 specific strengths from the resume"],
+  "gaps": ["3-5 specific gaps or improvements tailored to their main focus"],
+  "rewrites": ["3 stronger spoken/written versions of their real resume points they can say in interviews or meetings"],
+  "nextStep": "one concrete action to practise next in SpeakUp"
+}`;
+  try{
+    const input=RES_FILE?[{role:'user',parts:[{text:prompt},{inlineData:{mimeType:RES_FILE.mimeType,data:RES_FILE.data}}]}]:prompt;
+    const raw=await aiText(input);
+    const j=parseJ(raw);
+    if(!j)throw{code:'parse',message:'Could not read analysis response'};
+    if(j.extractedText&&(!r.text.trim()||RES_FILE))r.text=String(j.extractedText).trim();
+    r.analysis=j;
+    RES_FILE=null;
+    saveResume();
+    toast('Resume analysis ready!');
+  }catch(e){
+    if(out)out.innerHTML='';
+    toast(aiErr(e));
+  }
+  VIEWS.resume();
+}
+async function resSyncProfile(){
+  syncResInputs();
+  const r=S.resume;
+  let ext=r.analysis&&r.analysis.profile;
+  if(!ext){
+    if(!r.text.trim()&&!RES_FILE)return toast('Upload or paste your resume first.');
+    toast('Extracting profile details from resume…');
+    try{
+      const pPrompt=`Extract structured profile fields from this resume. ${r.text?'Resume:\n'+r.text.slice(0,9000):''}\nReturn JSON {"role":"","years":"","company":"","domain":"","stack":"","projects":"","achievements":""}`;
+      const inp=RES_FILE?[{role:'user',parts:[{text:pPrompt},{inlineData:{mimeType:RES_FILE.mimeType,data:RES_FILE.data}}]}]:pPrompt;
+      ext=await aiJSON(inp);
+    }catch(e){return toast(aiErr(e))}
+  }
+  if(ext){
+    ['role','years','company','domain','stack','projects','achievements'].forEach(k=>{if(ext[k])S.profile[k]=String(ext[k]).trim()});
+    if(r.targetRole)S.profile.target=r.targetRole;
+    saveProfile();toast('My Profile updated from your resume!');
+  }
+}
+async function resAsk(presetQ){
+  syncResInputs();
+  const r=S.resume,inp=$('#res_q');
+  const q=(presetQ||(inp&&inp.value)||'').trim();
+  if(!q||RES_BUSY)return;
+  if(!r.text.trim()&&!RES_FILE)return toast('Upload or paste your resume first so AI can answer against it.');
+  await stopDict();dictBase='';
+  if(inp)inp.value='';
+  r.chat=r.chat||[];
+  r.chat.push({role:'user',content:q});
+  RES_BUSY=true;saveResume();VIEWS.resume();
+  const fList=(r.focuses||[]).map(focusLabel).join(', ');
+  const sys=`You are a personal career & spoken-English coach answering questions strictly grounded in the user's resume and main focus (${fList||'Office & Job Communication'}${r.customFocus?', '+r.customFocus:''}). Target role: ${r.targetRole||S.profile.target||'not specified'}.
+Keep answers clear, practical, easy to understand, and ready to speak aloud when relevant.
+${r.text?'Resume text:\n"""'+r.text.slice(0,12000)+'"""':''}`;
+  const msgs=[{role:'user',content:sys},...r.chat.slice(-10).map(m=>({role:m.role,content:m.content}))];
+  if(RES_FILE){msgs[0]={role:'user',parts:[{text:sys},{inlineData:{mimeType:RES_FILE.mimeType,data:RES_FILE.data}}]}}
+  const fixed=[];msgs.forEach(m=>{if(!m.parts&&fixed.length&&!fixed[fixed.length-1].parts&&fixed[fixed.length-1].role===m.role)fixed[fixed.length-1].content+='\n'+m.content;else fixed.push({...m})});
+  try{
+    const ans=await aiText(fixed);
+    r.chat.push({role:'assistant',content:ans.trim()});
+  }catch(e){
+    r.chat.push({role:'assistant',content:'Could not get AI answer: '+aiErr(e)});
+  }
+  RES_BUSY=false;r.chat=r.chat.slice(-30);saveResume();VIEWS.resume();
+}
 
 /* ---------- INTERVIEW ---------- */
 let IV=null;
+function persistIV(){if(!IV)return;IV.kind='interview';IV.title=ROUNDS[IV.type]+' ('+IV.diff+')';IV.status=IV.saved?'completed':'paused';saveConvo(IV)}
 const ROUNDS={intro:'Self-introduction',hr:'HR / behavioural',tech:'Technical (from your stack)',project:'Project deep-dive',situational:'Situational / manager',mixed:'Full mock interview (mixed)'};
 VIEWS.interview=()=>{
   if(IV&&IV.qs.length)return ivRender();
   const p=S.profile;
-  M(`<h1>Interview preparation</h1><p class="mute">Questions are generated from your experience. Answer by speaking, then get a score, corrections and a model answer you can practise aloud.</p>
-  <div class="card"><div class="row" style="justify-content:space-between"><div><b>${esc(p.role)} · ${esc(p.years)} yrs${p.company?' · '+esc(p.company):''}</b><div class="sm mute">${esc(p.stack||'Add your tech stack in your profile')}</div></div><a class="btn sm" href="#profile">Edit experience</a></div></div>
+  M(`<div class="row" style="justify-content:space-between"><h1>Interview preparation</h1><button class="btn sm" data-act="vcOpen">🎙️ Voice Changer</button></div>
+  <p class="mute">Fresh, non-repeating questions built from your experience. Auto-saves every step so you can pause and continue days later.</p>
+  ${resumeListHtml('interview')}
+  <div class="card"><div class="row" style="justify-content:space-between"><div><b>${esc(p.role)} · ${esc(p.years)} yrs${p.company?' · '+esc(p.company):''}</b><div class="sm mute">${esc(p.stack||'Add your tech stack in your profile')}</div>${S.resume&&S.resume.text?`<div style="margin-top:6px"><span class="pill">Using Resume: ${esc(S.resume.fileName||'Loaded')}</span></div>`:''}</div><div class="row"><a class="btn sm t" href="#resume">${S.resume&&S.resume.text?'Resume & Q&A':'Upload resume'}</a><a class="btn sm" href="#profile">Edit experience</a></div></div></div>
   <div class="card"><label for="ivt">Round type</label><select id="ivt">${Object.entries(ROUNDS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
-  <div class="g2"><div><label for="ivd">Difficulty</label><select id="ivd"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></div><div><label for="ivn">Number of questions</label><select id="ivn"><option>3</option><option selected>5</option><option>8</option><option>10</option></select></div></div>
+  <div class="g2"><div><label for="ivd">Difficulty</label><select id="ivd"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></div><div><label for="ivn">Number of questions</label><select id="ivn"><option>3</option><option selected>5</option><option>8</option><option>10</option><option>15</option><option>20</option></select></div></div>
   <label for="ivc">Company / job description (optional)</label><textarea id="ivc" rows="3" placeholder="Paste the job description or company name to get tailored questions">${esc(p.targetCo)}</textarea>
-  <div class="row" style="margin-top:12px"><button class="btn p" data-act="ivStart">Generate questions</button><button class="btn" data-act="ivIntro">Build my "Tell me about yourself"</button></div></div>
+  <div class="row" style="margin-top:12px"><button class="btn p" data-act="ivStart">Generate fresh questions</button><button class="btn" data-act="ivIntro">Build my "Tell me about yourself"</button></div></div>
   <div id="ivx"></div>`);
 };
 function ivFallback(type,n){const p=S.profile,st=(p.stack||'your main technology').split(/[,/]/)[0].trim();const bank={
- intro:['Tell me about yourself.','Walk me through your resume.','What are your strengths?','Why should we hire you?','Where do you see yourself in five years?'],
- hr:['Why are you looking for a change?','Tell me about a time you handled a conflict in your team.','Describe a mistake you made and what you learned.','How do you handle tight deadlines?','What is your notice period and expected CTC?','What do you know about our company?'],
- tech:[`Explain how you have used ${st} in your project.`,'How do you debug a production issue?','Explain the difference between a process and a thread.','How do you design a REST API? What makes it good?','How do you make sure your code is testable?','What happens when you type a URL into a browser?'],
- project:['Explain the architecture of your current project.','What was the most challenging feature you built?','How did you improve performance in your project?','What would you change if you rebuilt the project?','How do you deploy your application?'],
- situational:['Your manager gives you an unrealistic deadline. What do you do?','A teammate is not completing their tasks. How do you handle it?','You find a critical bug just before release. What do you do?','The client changes requirements in the middle of a sprint. How do you respond?','How do you explain a technical issue to a non-technical person?']};
- const all=type==='mixed'?[...bank.intro.slice(0,2),...bank.tech.slice(0,2),...bank.project.slice(0,2),...bank.hr.slice(0,2),...bank.situational.slice(0,2)]:bank[type];return all.slice(0,n).map(q=>({q,tip:'Use the STAR method: Situation, Task, Action, Result.'}))}
+ intro:['Tell me about yourself.','Walk me through your resume.','What are your strengths?','Why should we hire you?','Where do you see yourself in five years?','What motivates you in your daily engineering work?','How do you keep your technical skills up to date?'],
+ hr:['Why are you looking for a change?','Tell me about a time you handled a conflict in your team.','Describe a mistake you made and what you learned.','How do you handle tight deadlines?','What is your notice period and expected CTC?','What do you know about our company?','Describe a time you took ownership beyond your assigned role.','How do you handle critical feedback from a manager?'],
+ tech:[`Explain how you have used ${st} in your project.`,'How do you debug a production issue?','Explain the difference between a process and a thread.','How do you design a REST API? What makes it good?','How do you make sure your code is testable?','What happens when you type a URL into a browser?','How do you handle database slowdowns or N+1 queries?','Explain caching strategies and when caching can go wrong.'],
+ project:['Explain the architecture of your current project.','What was the most challenging feature you built?','How did you improve performance in your project?','What would you change if you rebuilt the project?','How do you deploy your application?','Describe a trade-off you had to make in your project design.','How did you handle security and authentication in your project?'],
+ situational:['Your manager gives you an unrealistic deadline. What do you do?','A teammate is not completing their tasks. How do you handle it?','You find a critical bug just before release. What do you do?','The client changes requirements in the middle of a sprint. How do you respond?','How do you explain a technical issue to a non-technical person?','Two senior engineers disagree on an approach. How do you help resolve it?']};
+ const raw=type==='mixed'?[...bank.intro,...bank.tech,...bank.project,...bank.hr,...bank.situational]:bank[type];
+ return pickUnseen(raw,'interview',n).map(q=>({q,tip:'Use the STAR method: Situation, Task, Action, Result.'}))}
+async function ivGenBatch(type,diff,n,jd,avoid){
+  const avoidTxt=avoid.length?`\nDo NOT repeat or paraphrase any of these previously asked questions:\n- ${avoid.slice(-40).join('\n- ')}`:'';
+  const j=await aiJSON(`You are a senior interviewer at a product/IT company. ${P()}\n${jd?'Target company / JD: '+jd+'\n':''}Create ${n} brand-new ${diff.toLowerCase()} interview questions for a "${ROUNDS[type]}" round, tailored to this candidate's experience, projects and stack.${avoidTxt}\nReturn JSON {"questions":[{"q":"question","tip":"one-line hint on what a strong answer covers"}]}`);
+  return (j.questions||[]).slice(0,n);
+}
 async function ivStart(){
   const type=$('#ivt').value,diff=$('#ivd').value,n=+$('#ivn').value,jd=$('#ivc').value.trim();
-  $('#ivx').innerHTML='<div class="card"><span class="spin"></span> Preparing your interview…</div>';
+  $('#ivx').innerHTML=`<div class="card">${aiLoadHtml('Preparing '+n+' fresh interview questions…','Tailoring questions to your profile without repeats')}</div>`;
   let qs,note='';
-  try{const j=await aiJSON(`You are a senior interviewer at a product/IT company. ${P()}\n${jd?'Target company / JD: '+jd+'\n':''}Create ${n} ${diff.toLowerCase()} interview questions for a "${ROUNDS[type]}" round, tailored to this candidate's experience, projects and stack. Return JSON {"questions":[{"q":"question","tip":"one-line hint on what a strong answer covers"}]}`);qs=(j.questions||[]).slice(0,n)}catch(e){note=aiErr(e)+' Using the built-in question bank.'}
+  try{qs=await ivGenBatch(type,diff,n,jd,S.seen.interview||[])}catch(e){note=aiErr(e)+' Using the built-in question bank.'}
   if(!qs||!qs.length)qs=ivFallback(type,n);
-  IV={type,diff,qs,idx:0,ans:[],fb:[],start:Date.now(),note};ivRender();
+  else markSeen('interview',qs.map(x=>x.q));
+  IV={id:uid(),kind:'interview',type,diff,jd,qs,idx:0,ans:[],fb:[],start:Date.now(),updatedAt:Date.now(),note,status:'paused'};
+  persistIV();ivRender();
+}
+async function ivMore(){
+  if(!IV)return;
+  const avoid=[...(S.seen.interview||[]),...IV.qs.map(x=>x.q)];
+  aiSlot($('#ivmorex'),'Generating 5 more questions…','Adding unseen questions to your interview',true);
+  let more=[];
+  try{more=await ivGenBatch(IV.type,IV.diff,5,IV.jd||'',avoid);markSeen('interview',more.map(x=>x.q))}
+  catch(e){more=ivFallback(IV.type,5)}
+  if(more.length){IV.qs.push(...more);IV.saved=false;persistIV();toast('Added '+more.length+' new questions!')}
+  ivRender();
 }
 function ivRender(){
   const q=IV.qs[IV.idx],fb=IV.fb[IV.idx],done=IV.idx>=IV.qs.length;
   if(done)return ivFinish();
-  M(`<div class="row" style="justify-content:space-between"><div><p class="sm mute" style="margin:0">${esc(ROUNDS[IV.type])} · ${esc(IV.diff)}</p><h2 style="margin:0">Question ${IV.idx+1} of ${IV.qs.length}</h2></div><button class="btn sm" data-act="ivQuit">Exit</button></div>
+  M(`<div class="row" style="justify-content:space-between"><div class="row"><button class="btn sm" data-act="ivPause" title="Save and go back">← Back</button><div><p class="sm mute" style="margin:0">${esc(ROUNDS[IV.type])} · ${esc(IV.diff)} · auto-saved</p><h2 style="margin:0">Question ${IV.idx+1} of ${IV.qs.length}</h2></div></div><div class="row"><button class="btn sm" data-act="vcOpen">🎙️ Voice</button><button class="btn sm" data-act="ivMore">+5 Qs</button></div></div>
+  <div id="ivmorex"></div>
   <div class="meter" style="margin:12px 0"><i style="width:${IV.idx/IV.qs.length*100}%"></i></div>
   ${IV.note?`<p class="sm" style="color:var(--warn)">${esc(IV.note)}</p>`:''}
   <div class="card"><h2>${esc(q.q)}</h2><button class="say" data-act="say" data-text="${esc(q.q)}">▶ Hear the interviewer</button><p class="sm mute" style="margin-top:8px">Hint: ${esc(q.tip||'')}</p></div>
   ${fb?ivFb(fb):`<div class="composer"><textarea id="ain" rows="4" placeholder="Speak your answer as you would in the interview…">${esc(IV.ans[IV.idx]||'')}</textarea>${micBtn('ain')}</div>${micHint()}<div class="row"><button class="btn p" data-act="ivCheck">Check my answer</button><button class="btn" data-act="ivSkip">Skip</button></div>`}`);
+  syncMicUI();
 }
 async function ivCheck(){
   const a=$('#ain').value.trim();if(!a)return toast('Speak or type your answer first.');
-  if(R.dict&&dictBtn)try{await R.dict.stop()}catch(e){}
-  IV.ans[IV.idx]=a;const box=document.createElement('div');box.className='card';box.innerHTML='<span class="spin"></span> Reviewing your answer…';$('#main').appendChild(box);
-  try{IV.fb[IV.idx]=await aiJSON(`You are an interview coach for Indian IT professionals. ${P()}\nQuestion: ${IV.qs[IV.idx].q}\nCandidate's spoken answer (from speech-to-text, ignore punctuation): ${a}\nReturn JSON {"score":0-100 (content + English together),"english":0-100,"content":0-100,"strengths":["max 3"],"improve":["max 3, specific"],"corrected":"the candidate's own answer with grammar and word choice fixed, same meaning","model":"a strong first-person sample answer of 80-130 words using their real profile details, simple spoken English","phrases":["3 useful phrases"]}`)}
+  await stopDict();dictBase='';
+  IV.ans[IV.idx]=a;persistIV();
+  const box=document.createElement('div');box.className='card';box.innerHTML=aiLoadHtml('Reviewing your interview answer…','Scoring English, content, and writing a model answer');$('#main').appendChild(box);
+  try{IV.fb[IV.idx]=await aiJSON(`You are an interview coach for IT professionals. ${P()}\nQuestion: ${IV.qs[IV.idx].q}\nCandidate's spoken answer (from speech-to-text, ignore punctuation): ${a}\nReturn JSON {"score":0-100 (content + English together),"english":0-100,"content":0-100,"strengths":["specific strengths"],"improve":["specific improvements"],"corrected":"the candidate's own answer with grammar and word choice fixed, same meaning","model":"a complete, natural first-person sample answer using their real profile details and clear spoken English without artificial length truncation","phrases":["useful phrases"]}`)}
   catch(e){IV.fb[IV.idx]={score:null,english:null,content:null,strengths:[],improve:[aiErr(e)],corrected:a,model:'',phrases:[]}}
-  ivRender();
+  persistIV();ivRender();
 }
 function ivFb(f){return `<div class="card"><div class="sent"><div class="sm mute">Your answer</div>${esc(IV.ans[IV.idx])}</div>${scoreBox([['Overall',f.score],['English',f.english],['Content',f.content],['Words',words(IV.ans[IV.idx]).length]])}
 ${(f.strengths||[]).length?`<h3>What went well</h3><ul class="clean">${f.strengths.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
@@ -489,14 +1107,16 @@ ${(f.phrases||[]).length?`<h3>Phrases to use</h3><ul class="clean">${f.phrases.m
 <div class="row"><button class="btn" data-act="ivRetry">Try again</button><button class="btn p" data-act="ivNext">${IV.idx+1<IV.qs.length?'Next question':'Finish interview'}</button></div></div>`}
 function ivFinish(){
   if(!IV.saved){const sc=IV.fb.filter(f=>f&&f.score!=null).map(f=>f.score);IV.avg=sc.length?sc.reduce((a,b)=>a+b,0)/sc.length:null;
-   logH('interview',ROUNDS[IV.type]+' ('+IV.diff+')',IV.avg,mins(IV.start),{items:IV.qs.map((q,i)=>({q:q.q,a:IV.ans[i]||'(skipped)',score:IV.fb[i]&&IV.fb[i].score,corrected:IV.fb[i]&&IV.fb[i].corrected,model:IV.fb[i]&&IV.fb[i].model}))});IV.saved=true;toast('Interview saved to history')}
+   IV.saved=true;persistIV();
+   logH('interview',ROUNDS[IV.type]+' ('+IV.diff+')',IV.avg,mins(IV.start),{convoId:IV.id,type:IV.type,diff:IV.diff,items:IV.qs.map((q,i)=>({q:q.q,tip:q.tip,a:IV.ans[i]||'(skipped)',fb:IV.fb[i]||null,score:IV.fb[i]&&IV.fb[i].score,corrected:IV.fb[i]&&IV.fb[i].corrected,model:IV.fb[i]&&IV.fb[i].model}))});toast('Interview saved to history')}
   M(`<h1>Interview complete</h1><div class="card">${scoreBox([['Average',IV.avg],['Answered',IV.ans.filter(Boolean).length],['Questions',IV.qs.length],['Minutes',mins(IV.start)]])}
   ${IV.qs.map((q,i)=>`<div class="sent"><b>${i+1}. ${esc(q.q)}</b><div class="sm mute">${IV.fb[i]&&IV.fb[i].score!=null?'Score '+IV.fb[i].score:'Not scored'}</div></div>`).join('')}
-  <div class="row" style="margin-top:10px"><button class="btn p" data-act="ivQuit">Practise another round</button><a class="btn" href="#history">Review in history</a></div></div>`);
+  <div id="ivmorex"></div>
+  <div class="row" style="margin-top:10px"><button class="btn t" data-act="ivMore">Add 5 more questions</button><button class="btn p" data-act="ivQuit">New interview</button><a class="btn" href="#history">Review in history</a></div></div>`);
 }
 async function ivIntro(){
-  const x=$('#ivx');x.innerHTML='<div class="card"><span class="spin"></span> Writing your introduction…</div>';const p=S.profile;let t;
-  try{t=await aiText(`${P()}\nWrite a natural spoken "Tell me about yourself" answer for a job interview, 120-160 words, first person, simple clear English that is easy for a ${p.native} speaker to say aloud. Structure: present role and experience, key projects and tech with one measurable result, strengths, why looking for this new role. Use only the details given; where a detail is missing, keep it general. Output only the answer text.`)}
+  const x=$('#ivx');x.innerHTML=`<div class="card">${aiLoadHtml('Writing your self-introduction…','Crafting a clear, confident answer from your profile')}</div>`;const p=S.profile;let t;
+  try{t=await aiText(`${P()}\nWrite a natural, confident spoken "Tell me about yourself" answer for a job interview, first person, clear English that is easy for a ${p.native} speaker to say aloud. Structure: present role and experience, key projects and tech with measurable results, communication & technical strengths, why looking for this new role. Use only the details given; where a detail is missing, keep it general. Output only the answer text.`)}
   catch(e){t=`Good morning, and thank you for this opportunity. My name is ${p.name||'[your name]'}, and I am a ${p.role} with ${p.years} years of experience${p.company?' at '+p.company:''}. ${p.domain?'I work in the '+p.domain+' domain. ':''}${p.stack?'My main skills are '+p.stack+'. ':''}${p.projects?'Recently, I worked on '+p.projects.split(/\n/)[0]+'. ':''}I enjoy solving problems, I learn new technologies quickly, and I work well with my team. Now I am looking for a role where I can take more ownership and grow as an engineer, and I believe this position is a great fit for me.`;x.innerHTML=`<p class="sm" style="color:var(--warn)">${esc(aiErr(e))} Built from a template instead.</p>`}
   x.innerHTML+=`<div class="card"><h3>Your self-introduction</h3><div class="sent">${esc(t)}</div><div class="row"><button class="btn" data-act="say" data-text="${esc(t)}">${svg('play',16)}Listen</button><button class="btn" data-act="copy" data-text="${esc(t)}">Copy</button><button class="btn p" data-act="ivIntroPractice">Practise saying it</button></div></div>`;
   ivIntro.last=t;logH('intro','Self-introduction script',null,1,{text:t});
@@ -504,21 +1124,55 @@ async function ivIntro(){
 
 /* ---------- DRILLS ---------- */
 let D={g:0,start:Date.now(),res:{}};
+const allDrills=()=>[...DRILL,...(S.dynDrills||[])];
 VIEWS.drills=()=>{
-  const g=DRILL[D.g];
-  M(`<h1>Speak drills</h1><p class="mute">Listen, repeat, and let the app check how closely you matched. These target sounds Tamil speakers often find tricky.</p>
-  <div class="chips" role="tablist">${DRILL.map((d,i)=>`<button class="chip ${i===D.g?'on':''}" data-act="drG" data-i="${i}">${d.t}</button>`).join('')}</div>
-  <div class="card" style="margin-top:12px"><h2>${esc(g.t)}</h2><p>${esc(g.tip)}</p>
+  const list=allDrills();if(D.g>=list.length)D.g=0;
+  const g=list[D.g];
+  M(`<div class="row" style="justify-content:space-between"><h1>Speak drills</h1><button class="btn sm" data-act="vcOpen">🎙️ Voice Changer</button></div>
+  <p class="mute">Listen, repeat, and get instant feedback. Generate unlimited fresh AI drills anytime so sentences never repeat.</p>
+  <div class="card"><div class="row"><input id="drt" placeholder="Topic or sound focus (e.g. client escalation, salary negotiation, TH sounds)" style="flex:1;min-width:200px"><button class="btn t" data-act="drGen">✨ Generate fresh AI drills</button></div></div>
+  <div class="chips" role="tablist">${list.map((d,i)=>`<button class="chip ${i===D.g?'on':''}" data-act="drG" data-i="${i}">${esc(d.t)}</button>`).join('')}</div>
+  <div class="card" id="drCard" style="margin-top:12px"><h2>${esc(g.t)}</h2><p>${esc(g.tip)}</p>
   ${g.s.map((s,i)=>{const r=D.res[D.g+'-'+i];return `<div class="sent"><div class="tx">${esc(s)}</div><div class="row" style="margin-top:8px"><button class="btn sm" data-act="sayr" data-text="${esc(s)}" data-r="0.75">${svg('play',16)}Slow</button><button class="btn sm" data-act="say" data-text="${esc(s)}">${svg('play',16)}Normal</button></div>
    <div class="composer" style="position:static;background:none"><textarea id="dr${i}" rows="1" style="min-height:48px" placeholder="Now say it…">${esc(r?r.said:'')}</textarea>${micBtn('dr'+i,'drScore'+i)}<button class="btn sm" data-act="drScore" data-i="${i}">Check</button></div>
    ${r?`<div class="row sm" style="margin-top:6px"><span class="pill ${r.pct>=80?'':'a'}">${r.pct}% match</span><span class="mute">${r.pct>=90?'Excellent!':r.pct>=70?'Good — try once more for clarity.':'Listen again in slow mode, then repeat in chunks.'}</span></div>`:''}</div>`}).join('')}
   ${micHint()}</div>
-  <div class="card"><h2>Office phrasebook</h2><p class="mute sm">Tap to hear, then repeat out loud (shadowing).</p>${Object.entries(PHRASES).map(([c,l])=>`<details><summary style="font-weight:700;padding:10px 0;cursor:pointer;min-height:44px">${c}</summary>${l.map(x=>`<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span>${esc(x)}</span><button class="btn sm" data-act="say" data-text="${esc(x)}" aria-label="Listen">${svg('play',16)}</button></div>`).join('')}</details>`).join('')}</div>`);
-  DRILL[D.g].s.forEach((_,i)=>{AFTER['drScore'+i]=()=>drScore(i)});
+  <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Office phrasebook</h2><button class="btn sm t" data-act="phGen">✨ More phrases</button></div><p class="mute sm">Tap to hear, then repeat out loud (shadowing).</p><div id="phgenx"></div>${Object.entries(PHRASES).map(([c,l])=>`<details><summary style="font-weight:700;padding:10px 0;cursor:pointer;min-height:44px">${esc(c)}</summary>${l.map(x=>`<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span>${esc(x)}</span><button class="btn sm" data-act="say" data-text="${esc(x)}" aria-label="Listen">${svg('play',16)}</button></div>`).join('')}</details>`).join('')}</div>`);
+  list[D.g].s.forEach((_,i)=>{AFTER['drScore'+i]=()=>drScore(i)});
+  syncMicUI();
 };
-function drScore(i){const el=$('#dr'+i);if(!el||!el.value.trim())return;const s=DRILL[D.g].s[i];const pct=matchPct(s,el.value);D.res[D.g+'-'+i]={said:el.value,pct};
-  const done=DRILL[D.g].s.map((_,k)=>D.res[D.g+'-'+k]).filter(Boolean);
-  if(done.length===DRILL[D.g].s.length&&!D['saved'+D.g]){D['saved'+D.g]=1;logH('drill',DRILL[D.g].t,done.reduce((a,r)=>a+r.pct,0)/done.length,mins(D.start),{items:DRILL[D.g].s.map((x,k)=>({target:x,said:D.res[D.g+'-'+k].said,pct:D.res[D.g+'-'+k].pct}))});toast('Drill saved to history');D.start=Date.now()}
+async function drGen(){
+  const topic=($('#drt')&&$('#drt').value.trim())||'workplace communication and job interview confidence';
+  const dc=$('#drCard');if(dc)dc.innerHTML=aiLoadHtml('Generating fresh speaking drills…','New sentences for "'+topic+'" will appear here');
+  try{
+    const avoid=(S.seen.drills||[]).slice(-40).join(' | ');
+    const j=await aiJSON(`Create 5 natural, practical spoken-English practice sentences for "${topic}" tailored to ${S.profile.role} (${S.profile.native} native speaker). Do NOT repeat: ${avoid}.\nReturn JSON {"title":"short 2-4 word title","tip":"one helpful speaking/pronunciation tip","sentences":["5 distinct sentences"]}`);
+    const s=(j.sentences||[]).filter(Boolean);if(!s.length)throw{code:'parse'};
+    S.dynDrills=[...(S.dynDrills||[]),{t:j.title||topic.slice(0,24),tip:j.tip||'Speak clearly in natural chunks.',s}].slice(-12);
+    markSeen('drills',s);saveMeta();
+    D.g=allDrills().length-1;toast('Fresh drills ready!');
+  }catch(e){toast(aiErr(e))}
+  VIEWS.drills();
+}
+async function phGen(){
+  aiSlot($('#phgenx'),'Generating fresh office phrases…','New phrase category will appear right here',true);
+  try{
+    const existing=Object.values(PHRASES).flat().slice(-30).join(' | ');
+    const j=await aiJSON(`Create 6 fresh, high-impact spoken English phrases for job interviews, client calls, and daily stand-ups. Do not repeat: ${existing}.\nReturn JSON {"category":"category name","phrases":["6 phrases"]}`);
+    if(j.phrases&&j.phrases.length){
+      const cat=j.category||'AI Career Phrases';
+      const old={...PHRASES};
+      Object.keys(PHRASES).forEach(k=>delete PHRASES[k]);
+      PHRASES[cat]=j.phrases;
+      Object.assign(PHRASES,old);
+      toast('Added fresh phrases!');
+    }
+  }catch(e){toast(aiErr(e))}
+  VIEWS.drills();
+}
+function drScore(i){const list=allDrills(),cur=list[D.g];const el=$('#dr'+i);if(!el||!el.value.trim())return;const s=cur.s[i];const pct=matchPct(s,el.value);D.res[D.g+'-'+i]={said:el.value,pct};markSeen('drills',[s]);
+  const done=cur.s.map((_,k)=>D.res[D.g+'-'+k]).filter(Boolean);
+  if(done.length===cur.s.length&&!D['saved'+D.g]){D['saved'+D.g]=1;logH('drill',cur.t,done.reduce((a,r)=>a+r.pct,0)/done.length,mins(D.start),{items:cur.s.map((x,k)=>({target:x,said:D.res[D.g+'-'+k].said,pct:D.res[D.g+'-'+k].pct}))});toast('Drill saved to history');D.start=Date.now()}
   VIEWS.drills()}
 
 /* ---------- VOCAB ---------- */
@@ -528,15 +1182,36 @@ let V={q:[],i:0,show:false,start:0,stats:{again:0,good:0,easy:0}};
 VIEWS.vocab=()=>{
   const all=allWords(),now=Date.now(),due=all.filter(x=>(x.due||0)<=now),learned=all.filter(x=>x.box>=3).length;
   if(V.q.length&&V.i<V.q.length)return vRev();
-  M(`<h1>Vocabulary</h1><p class="mute">Spaced repetition: words you know come back less often; words you miss come back sooner.</p>
+  M(`<h1>Vocabulary</h1><p class="mute">Spaced repetition + unlimited AI job & communication words. Existing words are never repeated.</p>
   <div class="stats" style="margin-bottom:14px"><div class="stat"><b>${all.length}</b><span>words</span></div><div class="stat"><b>${due.length}</b><span>due now</span></div><div class="stat"><b>${learned}</b><span>learned</span></div></div>
-  <div class="row" style="margin-bottom:14px"><button class="btn p" data-act="vStart" ${due.length?'':'disabled'}>Review ${Math.min(20,due.length)} cards</button></div>
-  <div class="card"><h3>Add a word or phrase</h3><div class="g2"><div><label for="nw">Word</label><input id="nw" placeholder="e.g. tentative"></div><div><label for="nm">Meaning (leave blank for AI)</label><input id="nm"></div></div><label for="ne">Example (optional)</label><input id="ne"><div class="row" style="margin-top:10px"><button class="btn t" data-act="vAdd">Add word</button></div></div>
-  <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">All words</h3><input id="vs" placeholder="Search" style="max-width:220px"></div><div id="vl"></div></div>`);
+  <div class="card"><div class="row" style="justify-content:space-between"><label for="vbatch" style="margin:0">Cards to review</label><select id="vbatch" style="max-width:150px"><option value="10">10 cards</option><option value="25" selected>25 cards</option><option value="50">50 cards</option><option value="all">All due (${due.length})</option></select><button class="btn p" data-act="vStart" ${due.length?'':'disabled'}>Start review</button></div></div>
+  <div class="card"><h3>✨ Generate fresh job & communication words (AI)</h3>
+  <div class="g2"><div><label for="vt">Focus area (optional)</label><input id="vt" placeholder="e.g. interviews, leadership, client communication"></div><div><label for="vn">How many words?</label><select id="vn"><option value="10" selected>10 new words</option><option value="20">20 new words</option><option value="30">30 new words</option></select></div></div>
+  <div class="row" style="margin-top:10px"><button class="btn t" data-act="vGen">Generate new words</button></div></div>
+  <div class="card"><h3>Add a specific word or phrase</h3><div class="g2"><div><label for="nw">Word</label><input id="nw" placeholder="e.g. tentative"></div><div><label for="nm">Meaning (leave blank for AI)</label><input id="nm"></div></div><label for="ne">Example (optional)</label><input id="ne"><div class="row" style="margin-top:10px"><button class="btn t" data-act="vAdd">Add word</button></div></div>
+  <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">All words (${all.length})</h3><input id="vs" placeholder="Search" style="max-width:220px"></div><div id="vlLoad"></div><div id="vl"></div></div>`);
   const draw=()=>{const q=($('#vs').value||'').toLowerCase();$('#vl').innerHTML=all.filter(x=>!q||x.w.includes(q)||x.m.toLowerCase().includes(q)).sort((a,b)=>a.w.localeCompare(b.w)).map(x=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div class="row" style="justify-content:space-between"><b>${esc(x.w)}</b><span class="row"><span class="pill ${x.box>=3?'':'a'}">${x.box>=3?'learned':'level '+(x.box||0)}</span><button class="btn sm" data-act="say" data-text="${esc(x.w+'. '+x.ex)}" aria-label="Listen">${svg('play',16)}</button>${x.custom?`<button class="btn sm" data-act="vDel" data-w="${esc(x.w)}">Delete</button>`:''}</span></div><div class="sm">${esc(x.m)}</div><div class="sm mute"><i>${esc(x.ex)}</i></div></div>`).join('')};
   $('#vs').addEventListener('input',draw);draw();
 };
-function vRev(){const c=V.q[V.i];M(`<div class="row" style="justify-content:space-between"><h2 style="margin:0">Card ${V.i+1} of ${V.q.length}</h2><button class="btn sm" data-act="vStop">Stop</button></div><div class="meter" style="margin:12px 0"><i style="width:${V.i/V.q.length*100}%"></i></div>
+async function vGen(){
+  const topic=($('#vt')&&$('#vt').value.trim())||'job interviews, meetings, and workplace communication';
+  const count=+($('#vn')&&$('#vn').value)||10;
+  const existing=allWords().map(x=>x.w.toLowerCase());
+  const vl=$('#vlLoad');aiSlot(vl,'Generating '+count+' new words…','New words will appear under All words below',true);if(vl)vl.scrollIntoView({behavior:'smooth',block:'center'});
+  try{
+    const j=await aiJSON(`Generate ${count} practical, high-value English words or workplace phrases for "${topic}" (${P()}).\nStrictly EXCLUDE these existing words: ${existing.slice(-120).join(', ')}.\nReturn JSON {"words":[{"w":"word or phrase","m":"clear, simple meaning","ex":"natural workplace example sentence"}]}`);
+    const added=[];
+    (j.words||[]).forEach(item=>{
+      const w=String(item.w||'').trim().toLowerCase();
+      if(!w||existing.includes(w)||S.vocab[w])return;
+      S.vocab[w]={w,m:String(item.m||'').trim(),ex:String(item.ex||'').trim(),box:0,due:0,custom:true};
+      saveWord(w);added.push(w);
+    });
+    toast(added.length?'Added '+added.length+' new words!':'No new unique words returned — try another topic.');
+  }catch(e){toast(aiErr(e))}
+  VIEWS.vocab();
+}
+function vRev(){const c=V.q[V.i];M(`<div class="row" style="justify-content:space-between"><div class="row"><button class="btn sm" data-act="vStop">← Back</button><h2 style="margin:0">Card ${V.i+1} of ${V.q.length}</h2></div></div><div class="meter" style="margin:12px 0"><i style="width:${V.i/V.q.length*100}%"></i></div>
  <div class="flash" data-act="vFlip"><div class="w">${esc(c.w)}</div>${V.show?`<p style="font-size:18px">${esc(c.m)}</p><p class="mute"><i>${esc(c.ex)}</i></p>`:'<p class="mute">Say a sentence using this word, then tap to reveal.</p>'}</div>
  <div class="row" style="margin-top:12px;justify-content:center"><button class="btn" data-act="say" data-text="${esc(c.w+'. '+(V.show?c.ex:''))}">${svg('play',16)}Listen</button></div>
  ${V.show?`<div class="row" style="margin-top:12px;justify-content:center"><button class="btn" data-act="vRate" data-r="again">Again</button><button class="btn t" data-act="vRate" data-r="good">Good</button><button class="btn p" data-act="vRate" data-r="easy">Easy</button></div>`:''}`)}
@@ -544,39 +1219,55 @@ function vRate(r){const c=V.q[V.i];let b=c.box||0;b=r==='again'?0:r==='good'?Mat
  if(V.i>=V.q.length){const n=V.q.length;logH('vocab','Flashcard review ('+n+' cards)',Math.round((V.stats.good+V.stats.easy)/n*100),mins(V.start),{...V.stats,words:V.q.map(x=>x.w)});toast('Review saved');V.q=[];}
  VIEWS.vocab()}
 async function vAdd(){const w=$('#nw').value.trim().toLowerCase();if(!w)return toast('Type a word first.');let m=$('#nm').value.trim(),ex=$('#ne').value.trim();
- if(!m){toast('Asking AI for meaning…');try{const j=await aiJSON(`Explain the English word or phrase "${w}" for an Indian software engineer learning English. JSON {"m":"simple meaning, max 15 words","ex":"one natural workplace example sentence"}`);m=j.m;ex=ex||j.ex}catch(e){return toast(aiErr(e))}}
+ if(!m){const vl=$('#vlLoad');aiSlot(vl,'Looking up "'+w+'"…','Adding word under All words below',true);if(vl)vl.scrollIntoView({behavior:'smooth',block:'center'});try{const j=await aiJSON(`Explain the English word or phrase "${w}" for a software engineer improving spoken English. JSON {"m":"clear simple meaning","ex":"one natural workplace example sentence"}`);m=j.m;ex=ex||j.ex}catch(e){if(vl)vl.innerHTML='';return toast(aiErr(e))}}
  S.vocab[w]={w,m,ex:ex||'',box:0,due:0,custom:true};saveWord(w);toast('Added "'+w+'"');VIEWS.vocab()}
 
 /* ---------- QUIZ ---------- */
 let Q=null;
 VIEWS.quiz=()=>{
   if(Q&&Q.i<Q.items.length)return qRender();
-  M(`<h1>Quiz & tests</h1><p class="mute">Fix the mistakes that interviewers notice most.</p>
-  <div class="grid"><button class="tile" data-act="qStart" data-k="grammar"><div class="ico">${svg('quiz')}</div><b>Quick grammar quiz</b><span>10 questions on common Indian-English errors</span></button>
-  <button class="tile" data-act="qStart" data-k="vocab"><div class="ico t">${svg('vocab')}</div><b>Vocabulary quiz</b><span>10 workplace words — pick the meaning</span></button>
-  <button class="tile" data-act="qStart" data-k="weekly"><div class="ico">${svg('history')}</div><b>Weekly test</b><span>20 mixed questions to track progress</span></button></div>
-  <div class="card" style="margin-top:14px"><h3>AI quiz on any topic</h3><div class="g2"><div><label for="qt">Topic</label><input id="qt" placeholder="e.g. tenses, prepositions, phrasal verbs for meetings"></div><div><label for="ql">Level</label><select id="ql"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></div></div><div class="row" style="margin-top:10px"><button class="btn p" data-act="qStart" data-k="ai">Create quiz</button></div></div>`);
+  M(`<h1>Quiz & tests</h1><p class="mute">Unseen questions are always picked first, and AI quizzes dynamically generate fresh sets without repeats.</p>
+  <div class="grid"><button class="tile" data-act="qStart" data-k="grammar"><div class="ico">${svg('quiz')}</div><b>Quick grammar quiz</b><span>10 unseen questions first</span></button>
+  <button class="tile" data-act="qStart" data-k="vocab"><div class="ico t">${svg('vocab')}</div><b>Vocabulary quiz</b><span>10 workplace words from your full deck</span></button>
+  <button class="tile" data-act="qStart" data-k="weekly"><div class="ico">${svg('history')}</div><b>Weekly test</b><span>20 mixed unseen questions</span></button></div>
+  <div class="card" style="margin-top:14px"><h3>✨ Dynamic AI quiz (unlimited, non-repeating)</h3><div class="g2"><div><label for="qt">Topic</label><input id="qt" placeholder="e.g. job interview answers, tenses, prepositions, client calls"></div><div><label for="ql">Level</label><select id="ql"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></div></div>
+  <label for="qn">Number of questions</label><select id="qn"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select>
+  <div class="row" style="margin-top:10px"><button class="btn p" data-act="qStart" data-k="ai">Create fresh quiz</button></div></div>`);
 };
-function vocabQs(n){const all=VOC.map(v=>({w:v[0],m:v[1]}));return shuffle(all).slice(0,n).map(x=>{const o=shuffle([x.m,...shuffle(all.filter(y=>y.w!==x.w)).slice(0,3).map(y=>y.m)]);return {q:`What does "${x.w}" mean?`,o,a:o.indexOf(x.m),e:`"${x.w}" means ${x.m}.`}})}
-async function qStart(k){
-  let items,title;
-  if(k==='grammar'){items=shuffle(GQ).slice(0,10);title='Grammar quiz'}
+function vocabQs(n){const all=allWords().map(v=>({w:v.w,m:v.m}));const picked=pickUnseen(all,'quiz',n,x=>'voc:'+x.w);return picked.map(x=>{const o=shuffle([x.m,...shuffle(all.filter(y=>y.w!==x.w)).slice(0,3).map(y=>y.m)]);return {q:`What does "${x.w}" mean?`,o,a:o.indexOf(x.m),e:`"${x.w}" means ${x.m}.`}})}
+async function qStart(k,prevTopic,prevLevel,prevCount){
+  let items,title,meta={k};
+  if(k==='grammar'){items=pickUnseen(GQ,'quiz',10,x=>x.q);title='Grammar quiz'}
   else if(k==='vocab'){items=vocabQs(10);title='Vocabulary quiz'}
-  else if(k==='weekly'){items=shuffle([...shuffle(GQ).slice(0,12),...vocabQs(8)]);title='Weekly test'}
-  else{const t=$('#qt').value.trim()||'common workplace English mistakes',l=$('#ql').value;M('<div class="card"><span class="spin"></span> Creating your quiz…</div>');
-    try{const j=await aiJSON(`Create 8 multiple-choice English questions on "${t}" for a ${l} learner who is an Indian software engineer (native ${S.profile.native}). Use workplace sentences. JSON {"questions":[{"q":"question","o":["4 options"],"a":index of correct option 0-3,"e":"short explanation"}]}`);items=(j.questions||[]).filter(x=>x.o&&x.o.length>1);title='AI quiz: '+t}catch(e){toast(aiErr(e));items=shuffle(GQ).slice(0,8);title='Grammar quiz'}}
-  Q={items:items.map(x=>({...x,o:x.o.slice()})),i:0,pick:[],title,start:Date.now()};qRender();
+  else if(k==='weekly'){items=shuffle([...pickUnseen(GQ,'quiz',12,x=>x.q),...vocabQs(8)]);title='Weekly test'}
+  else{
+    const t=prevTopic||($('#qt')&&$('#qt').value.trim())||'workplace communication & interview English';
+    const l=prevLevel||($('#ql')&&$('#ql').value)||'Intermediate';
+    const cnt=prevCount||+($('#qn')&&$('#qn').value)||10;
+    meta={k:'ai',t,l,cnt};
+    M(`<div class="card">${aiLoadHtml('Creating '+cnt+' fresh quiz questions…','Topic: '+t)}</div>`);
+    try{
+      const avoid=(S.seen.quiz||[]).filter(x=>!String(x).startsWith('voc:')).slice(-45).join(' | ');
+      const j=await aiJSON(`Create ${cnt} brand-new multiple-choice English questions on "${t}" for a ${l} learner (${P()}). Use realistic job, interview, and workplace communication sentences. Do NOT repeat any of these questions: ${avoid}.\nReturn JSON {"questions":[{"q":"question","o":["4 options"],"a":index of correct option 0-3,"e":"clear explanation"}]}`);
+      items=(j.questions||[]).filter(x=>x.o&&x.o.length>1).slice(0,cnt);
+      if(!items.length)throw{code:'parse'};
+      markSeen('quiz',items.map(x=>x.q));
+      title='AI quiz: '+t;
+    }catch(e){toast(aiErr(e));items=pickUnseen(GQ,'quiz',Math.min(cnt,GQ.length),x=>x.q);title='Grammar quiz'}
+  }
+  Q={items:items.map(x=>({...x,o:x.o.slice()})),i:0,pick:[],title,meta,start:Date.now()};qRender();
 }
 function qRender(){const it=Q.items[Q.i],p=Q.pick[Q.i];
-  M(`<div class="row" style="justify-content:space-between"><div><p class="sm mute" style="margin:0">${esc(Q.title)}</p><h2 style="margin:0">Question ${Q.i+1} of ${Q.items.length}</h2></div><button class="btn sm" data-act="qQuit">Exit</button></div><div class="meter" style="margin:12px 0"><i style="width:${Q.i/Q.items.length*100}%"></i></div>
+  M(`<div class="row" style="justify-content:space-between"><div class="row"><button class="btn sm" data-act="qQuit">← Back</button><div><p class="sm mute" style="margin:0">${esc(Q.title)}</p><h2 style="margin:0">Question ${Q.i+1} of ${Q.items.length}</h2></div></div></div><div class="meter" style="margin:12px 0"><i style="width:${Q.i/Q.items.length*100}%"></i></div>
   <div class="card"><h3>${esc(it.q)}</h3>${it.o.map((o,j)=>`<button class="opt ${p!=null?(j===it.a?'right':j===p?'wrong':''):''}" data-act="qPick" data-j="${j}" ${p!=null?'disabled':''}>${esc(o)}</button>`).join('')}
   ${p!=null?`<div class="sent"><b style="color:${p===it.a?'var(--ok)':'var(--acc)'}">${p===it.a?'Correct!':'Not quite.'}</b> ${esc(it.e||'')}</div><div class="row"><button class="btn" data-act="say" data-text="${esc(it.o[it.a])}">${svg('play',16)}Hear correct</button><button class="btn p" data-act="qNext">${Q.i+1<Q.items.length?'Next':'See result'}</button></div>`:''}</div>`)}
-function qDone(){const n=Q.items.length,c=Q.items.filter((x,i)=>Q.pick[i]===x.a).length,pct=Math.round(c/n*100);
+function qDone(){const n=Q.items.length,c=Q.items.filter((x,i)=>Q.pick[i]===x.a).length,pct=Math.round(c/n*100),meta=Q.meta||{};
   logH('quiz',Q.title,pct,mins(Q.start),{wrong:Q.items.map((x,i)=>Q.pick[i]!==x.a?{q:x.q,yours:x.o[Q.pick[i]],right:x.o[x.a],e:x.e}:null).filter(Boolean),total:n,correct:c});
-  const wrong=Q.items.map((x,i)=>({x,i})).filter(({x,i})=>Q.pick[i]!==x.a);const qm=mins(Q.start);Q=null;
+  const wrong=Q.items.map((x,i)=>({x,i})).filter(({x,i})=>Q.pick[i]!==x.a);const qm=mins(Q.start);Q=null;Q_LAST=meta;
   M(`<h1>${pct>=80?'Excellent!':pct>=60?'Good effort!':'Keep practising!'}</h1><div class="card">${scoreBox([['Score %',pct],['Correct',c],['Total',n],['Minutes',qm]])}
   ${wrong.length?`<h3>Review your mistakes</h3>${wrong.map(({x,i})=>`<div class="sent"><b>${esc(x.q)}</b><div class="sm" style="color:var(--ok)">✓ ${esc(x.o[x.a])}</div><div class="sm mute">${esc(x.e||'')}</div></div>`).join('')}`:'<p>Perfect score — no mistakes!</p>'}
-  <div class="row"><button class="btn p" data-act="qQuit">Another quiz</button><a class="btn" href="#history">History</a></div></div>`);toast('Result saved')}
+  <div class="row"><button class="btn p" data-act="qMore">Generate another fresh set</button><button class="btn" data-act="qQuit">Quiz menu</button><a class="btn" href="#history">History</a></div></div>`);toast('Result saved')}
+let Q_LAST={};
 
 /* ---------- MESSAGES ---------- */
 let MS={ch:'email',out:'',subj:''};
@@ -594,40 +1285,181 @@ VIEWS.messages=()=>{
   <div id="mso">${MS.out?msOut():''}</div>
   <div class="card"><h3>Recent messages</h3>${S.history.filter(h=>h.type==='message').slice(0,5).map(h=>`<div class="sent sm"><b>${esc(h.title)}</b> · <span class="mute">${fmtT(h.ts)}</span><div>${esc((h.detail.text||'').slice(0,160))}</div></div>`).join('')||'<p class="mute sm">No messages yet.</p>'}</div>`);
   $('#mtp').addEventListener('change',e=>{const t=TPL[e.target.value];if(t)$('#mr').value=t});
+  syncMicUI();
 };
 function msOut(){const c=MS.ch;return `<div class="card"><h3>Ready to send</h3>${c==='email'?`<label for="ms">Subject</label><input id="ms" value="${esc(MS.subj)}">`:''}<label for="mo">Message (you can edit)</label><textarea id="mo" rows="8">${esc(MS.out)}</textarea>
  ${MS.tips?`<p class="sm mute">${esc(MS.tips)}</p>`:''}
  <div class="row" style="margin-top:10px">${c==='email'?`<button class="btn p" data-act="msOpen" data-k="gmail">Open in Gmail</button><button class="btn" data-act="msOpen" data-k="mailto">Open in mail app</button><button class="btn" data-act="msOpen" data-k="outlook">Open in Outlook</button>`:c==='whatsapp'?`<button class="btn p" data-act="msOpen" data-k="wa">Open in WhatsApp</button>`:`<button class="btn p" data-act="msOpen" data-k="sms">Open in Messages</button>`}<button class="btn" data-act="msCopy">Copy</button><button class="btn" data-act="say" data-text="${esc(MS.out)}">${svg('play',16)}Listen</button></div>
  <p class="sm mute">The message opens in your app pre-filled — you press Send there. If a button does nothing, use Copy and paste it.</p></div>`}
 async function msGen(){
+  await stopDict();
   const raw=$('#mr').value.trim();MS.to=$('#mt').value.trim();MS.raw=raw;if(!raw)return toast('Write what you want to say first.');
-  const tone=$('#mtn').value,c=MS.ch,tp=$('#mtp').value;$('#mso').innerHTML='<div class="card"><span class="spin"></span> Writing your message…</div>';
+  const tone=$('#mtn').value,c=MS.ch,tp=$('#mtp').value;$('#mso').innerHTML=`<div class="card">${aiLoadHtml('Polishing your message…','Writing natural, professional English')}</div>`;
   try{const j=await aiJSON(`Rewrite this into a ${tone.toLowerCase()} ${c==='email'?'email':c==='whatsapp'?'WhatsApp message (short, can be warm, no subject)':'SMS (under 300 characters)'} in natural workplace English. Sender: ${S.profile.name||'the sender'}, ${S.profile.role}. ${tp?'Purpose: '+tp+'.':''}\nRough text from a ${S.profile.native} speaker: """${raw}"""\nReturn JSON {"subject":"${c==='email'?'email subject':''}","message":"final message${c==='email'?' with greeting and sign-off':''}","tips":"one sentence explaining the main English improvement you made"}`);MS.out=j.message||'';MS.subj=j.subject||'';MS.tips=j.tips||''}
   catch(e){MS.out=c==='email'?`Hi,\n\n${raw.charAt(0).toUpperCase()+raw.slice(1)}.\n\nThanks and regards,\n${S.profile.name||''}`:raw;MS.subj=tp||'Update';MS.tips=aiErr(e)}
   logH('message',(c==='email'?'Email':c==='whatsapp'?'WhatsApp':'SMS')+(tp?': '+tp:''),null,1,{raw,text:MS.out,subject:MS.subj,to:MS.to});
   $('#mso').innerHTML=msOut();
 }
+function openExternalUrl(u){if(window.SpeakupNative){window.SpeakupNative.open(u);return}const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
 function msOpen(k){const to=$('#mt').value.trim(),body=$('#mo').value,su=($('#ms')||{}).value||'';const E=encodeURIComponent;let u;
   if(k==='gmail')u=`https://mail.google.com/mail/?view=cm&fs=1&to=${E(to)}&su=${E(su)}&body=${E(body)}`;
   else if(k==='outlook')u=`https://outlook.office.com/mail/deeplink/compose?to=${E(to)}&subject=${E(su)}&body=${E(body)}`;
   else if(k==='mailto')u=`mailto:${E(to)}?subject=${E(su)}&body=${E(body)}`;
   else if(k==='wa')u=`https://wa.me/${to.replace(/\D/g,'')}?text=${E(body)}`;
   else u=`sms:${to.replace(/[^\d+]/g,'')}${/iPhone|iPad/.test(navigator.userAgent)?'&':'?'}body=${E(body)}`;
-  if(window.SpeakupNative){window.SpeakupNative.open(u);return}const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();toast('Opening your app — press Send there.')}
+  openExternalUrl(u);toast('Opening your app — press Send there.')}
 
-/* ---------- REMINDERS ---------- */
-async function syncRem(){if(!window.SpeakupNative)return;const r=await window.SpeakupNative.syncReminders(S.settings.times||[]);S.settings.notif=r;saveSettings();toast(r==='ok'?'Phone reminders updated':r==='denied'?'Notifications are blocked — allow them in Android Settings':'Could not schedule reminders');if((location.hash||'').includes('reminders'))VIEWS.reminders()}
-function nextReminder(){const now=new Date(),hm=pad(now.getHours())+':'+pad(now.getMinutes());const ts=(S.settings.times||[]).slice().sort();const passed=ts.filter(t=>t<=hm).pop();return {passed}}
+/* ---------- REMINDERS (configurable lead-time before + Email, WhatsApp & SMS) ---------- */
+const getRemLead=()=>Math.max(1,Math.min(180,+(S.settings.remLead??20)||20));
+async function syncRem(){
+  const lead=getRemLead();
+  if(window.SpeakupNative){
+    const r=await window.SpeakupNative.syncReminders(S.settings.times||[],{leadMinutes:lead});
+    S.settings.notif=r;saveSettings();
+    toast(r==='ok'?'Phone reminders updated ('+lead+' min before + on time)':r==='denied'?'Notifications are blocked — allow them in Android Settings':'Could not schedule reminders');
+  }
+  syncWebhookConfig();
+  checkReminders();
+  if((location.hash||'').includes('reminders'))VIEWS.reminders();
+}
+function nextReminder(){
+  const now=new Date(),curMin=now.getHours()*60+now.getMinutes();
+  const lead=getRemLead();
+  const ts=(S.settings.times||[]).slice().sort();
+  let upcoming=null,minsLeft=null,passed=null;
+  for(const t of ts){
+    const [h,m]=t.split(':').map(Number),tm=h*60+m;
+    const ahead=(tm-curMin+1440)%1440;
+    if(ahead>0&&ahead<=lead){upcoming=t;minsLeft=ahead;break}
+    if(tm<=curMin)passed=t;
+  }
+  return {upcoming,minsLeft,passed,lead};
+}
+function reminderPayload(t){
+  const lead=getRemLead(),name=S.profile.name||'there',url=location.href.split('#')[0];
+  const subj=`SpeakUp Reminder: English practice in ${lead} minutes (${t||'today'})`;
+  const body=`Hi ${name},\n\nFriendly reminder: your scheduled SpeakUp spoken-English & interview practice is at ${t||'your scheduled time'} (in ${lead} minutes).\n\nOpen SpeakUp to practice: ${url}`;
+  return {subj,body,lead,time:t||''};
+}
+function sendRemChannel(ch,t){
+  const c=S.settings.remContact||{},E=encodeURIComponent,{subj,body}=reminderPayload(t);
+  if(ch==='email'){
+    const to=(c.email||(window.SpeakupAuth&&window.SpeakupAuth.user&&window.SpeakupAuth.user.email)||'').trim();
+    openExternalUrl(window.SPEAKUP_NATIVE?`mailto:${E(to)}?subject=${E(subj)}&body=${E(body)}`:`https://mail.google.com/mail/?view=cm&fs=1&to=${E(to)}&su=${E(subj)}&body=${E(body)}`);
+  }else if(ch==='whatsapp'){
+    const num=String(c.whatsapp||'').replace(/\D/g,'');
+    openExternalUrl(`https://wa.me/${num}?text=${E(body)}`);
+  }else if(ch==='sms'){
+    const num=String(c.sms||'').replace(/[^\d+]/g,'');
+    openExternalUrl(`sms:${num}${/iPhone|iPad/.test(navigator.userAgent)?'&':'?'}body=${E(body)}`);
+  }
+  toast('Opening '+(ch==='whatsapp'?'WhatsApp':ch.toUpperCase())+' reminder…');
+}
+async function syncWebhookConfig(){
+  const url=(S.settings.remWebhook||'').trim();if(!url)return;
+  const c=S.settings.remContact||{},ch=S.settings.remChannels||{};
+  try{
+    await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event:'speakup_config_updated',times:S.settings.times||[],leadMinutes:getRemLead(),channels:ch,email:c.email||'',whatsapp:c.whatsapp||'',sms:c.sms||'',tz:Intl.DateTimeFormat().resolvedOptions().timeZone,appUrl:location.href.split('#')[0]})});
+  }catch(e){console.warn('webhook_cfg',e)}
+}
+async function fireWebhookReminder(timeStr,kind,force=false){
+  const url=(S.settings.remWebhook||'').trim();if(!url)return false;
+  const td=today(),lead=getRemLead(),key=td+'_'+timeStr+'_'+kind+'_'+lead;
+  if(!force&&S.remSent[key])return false;
+  S.remSent[key]=Date.now();saveLocal();
+  const c=S.settings.remContact||{},ch=S.settings.remChannels||{},{subj,body}=reminderPayload(timeStr);
+  try{
+    await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event:'speakup_practice_reminder',kind,scheduledTime:timeStr,leadMinutes:lead,channels:ch,email:c.email||'',whatsapp:c.whatsapp||'',sms:c.sms||'',subject:subj,message:body,appUrl:location.href.split('#')[0]})});
+    return true;
+  }catch(e){console.warn('webhook',e);return false}
+}
+function checkReminders(){
+  if(dayMins(today())>0)return;
+  const due=nextReminder(),lead=getRemLead();
+  if(due.upcoming){
+    const key=today()+'_'+due.upcoming+'_pre_'+lead;
+    if(!S.remSent[key]){
+      S.remSent[key]=Date.now();saveLocal();
+      if('Notification' in window&&Notification.permission==='granted'){
+        try{new Notification(`SpeakUp: ${due.minsLeft} min until practice`,{body:`Your ${due.upcoming} practice is coming up. Tap to open SpeakUp.`})}catch(e){}
+      }
+      fireWebhookReminder(due.upcoming,'pre');
+      if((location.hash||'#home')==='#home')VIEWS.home();
+    }
+  }else if(due.passed){
+    fireWebhookReminder(due.passed,'due');
+  }
+}
 function calLink(t){const [h,m]=t.split(':').map(Number);const d=new Date();d.setHours(h,m,0,0);if(d<new Date())d.setDate(d.getDate()+1);const f=x=>x.getFullYear()+pad(x.getMonth()+1)+pad(x.getDate())+'T'+pad(x.getHours())+pad(x.getMinutes())+'00';const e=new Date(d.getTime()+15*60e3);const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
   return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('🗣️ English speaking practice')}&details=${encodeURIComponent('15 minutes of speaking practice in SpeakUp. Open: '+location.href.split('#')[0])}&dates=${f(d)}/${f(e)}&ctz=${encodeURIComponent(tz)}&recur=${encodeURIComponent('RRULE:FREQ=DAILY')}`}
-VIEWS.reminders=()=>{const st=S.settings;
-  M(`<h1>Reminders & daily goal</h1><p class="mute">Consistency beats intensity. Set your practice times, then add them to your phone's calendar so you get a notification every day.</p>
-  <div class="card"><label for="goal">Daily goal (minutes)</label><select id="goal">${[5,10,15,20,30,45,60].map(n=>`<option ${+st.goal===n?'selected':''}>${n}</option>`).join('')}</select></div>
-  <div class="card"><h3>Practice times</h3>${(st.times||[]).map((t,i)=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line);justify-content:space-between"><b style="font-size:20px">${esc(t)}</b><span class="row"><a class="btn sm t" href="${calLink(t)}" target="_blank" rel="noopener">Add to Google Calendar</a><button class="btn sm" data-act="rDel" data-i="${i}">Remove</button></span></div>`).join('')||'<p class="mute">No times yet.</p>'}
-  <div class="row" style="margin-top:12px"><input type="time" id="rt" value="12:30" style="max-width:160px"><button class="btn p" data-act="rAdd">Add time</button></div>
-  ${window.SPEAKUP_NATIVE?`<div class="sent" style="margin-top:12px"><b>Phone notifications: ${S.settings.notif==='ok'?'on':S.settings.notif==='denied'?'blocked':'not set'}</b><div class="sm mute">SpeakUp notifies you every day at these times, even when the app is closed.</div><button class="btn sm t" data-act="rSync" style="margin-top:8px">${S.settings.notif==='ok'?'Re-apply reminders':'Turn on phone reminders'}</button></div>`:''}<p class="sm mute" style="margin-top:12px">"Add to Google Calendar" creates a repeating daily event, so your phone notifies you even when this app is closed. Inside the app, Home also shows a banner when a practice time has passed and you haven't practised yet.</p></div>
+const GAS_CODE=`function doPost(e) {
+  var d = JSON.parse(e.postData.contents);
+  var props = PropertiesService.getScriptProperties();
+  if (d.event === 'speakup_config_updated') {
+    props.setProperty('cfg', JSON.stringify(d));
+    return ContentService.createTextOutput('saved');
+  }
+  if (d.channels && d.channels.email && d.email) {
+    MailApp.sendEmail(d.email, d.subject, d.message);
+  }
+  return ContentService.createTextOutput('ok');
+}
+// Optional: run checkScheduledPractice every 5 minutes in Apps Script Triggers
+function checkScheduledPractice() {
+  var raw = PropertiesService.getScriptProperties().getProperty('cfg');
+  if (!raw) return;
+  var cfg = JSON.parse(raw), now = new Date(), cur = now.getHours() * 60 + now.getMinutes();
+  var lead = Number(cfg.leadMinutes || 20);
+  (cfg.times || []).forEach(function(t) {
+    var hm = t.split(':').map(Number), diff = (hm[0] * 60 + hm[1] - cur + 1440) % 1440;
+    if (diff > 0 && diff <= lead && cfg.channels && cfg.channels.email && cfg.email) {
+      var key = 'sent_' + now.toDateString() + '_' + t + '_' + lead;
+      if (!PropertiesService.getScriptProperties().getProperty(key)) {
+        MailApp.sendEmail(cfg.email, 'SpeakUp: ' + diff + ' min until practice (' + t + ')', 'Open SpeakUp: ' + (cfg.appUrl || ''));
+        PropertiesService.getScriptProperties().setProperty(key, '1');
+      }
+    }
+  });
+}`;
+VIEWS.reminders=()=>{
+  const st=S.settings,ch=st.remChannels||{},ct=st.remContact||{};
+  const authEmail=(window.SpeakupAuth&&window.SpeakupAuth.user&&window.SpeakupAuth.user.email)||'';
+  const lead=getRemLead();
+  M(`<h1>Reminders & daily goal</h1><p class="mute">Configurable pre-practice reminders: currently set to <b>${lead} minutes before</b> your scheduled practice time via Phone Notification, Email, WhatsApp, and SMS.</p>
+  <div class="card"><div class="g2"><div><label for="goal">Daily goal (minutes)</label><select id="goal">${[5,10,15,20,30,45,60].map(n=>`<option ${+st.goal===n?'selected':''}>${n}</option>`).join('')}</select></div>
+  <div><label for="rlead">Remind me before practice (minutes)</label><div class="row"><input type="number" id="rlead" min="1" max="180" value="${lead}" style="max-width:110px">${[10,15,20,30,45,60].map(n=>`<button class="chip ${lead===n?'on':''}" data-act="rLeadPick" data-m="${n}">${n}m</button>`).join('')}</div></div></div></div>
+  <div class="card"><h3>Practice times</h3>${(st.times||[]).map((t,i)=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line);justify-content:space-between"><b style="font-size:20px">${esc(t)}</b><span class="row"><a class="btn sm t" href="${calLink(t)}" target="_blank" rel="noopener">Google Calendar</a><button class="btn sm" data-act="rDel" data-i="${i}">Remove</button></span></div>`).join('')||'<p class="mute">No times yet.</p>'}
+  <div class="row" style="margin-top:12px"><input type="time" id="rt" value="20:30" style="max-width:160px"><button class="btn p" data-act="rAdd">Add time</button></div>
+  ${window.SPEAKUP_NATIVE?`<div class="sent" style="margin-top:12px"><b>Phone notifications: ${S.settings.notif==='ok'?'on ('+lead+' min before + on time)':S.settings.notif==='denied'?'blocked':'not set'}</b><div class="sm mute">SpeakUp notifies you ${lead} minutes before and at your scheduled time, even when the app is closed.</div><button class="btn sm t" data-act="rSync" style="margin-top:8px">${S.settings.notif==='ok'?'Re-apply phone reminders':'Turn on phone reminders'}</button></div>`:`<div class="row" style="margin-top:12px"><button class="btn sm t" data-act="rBrowserPerm">Enable browser alerts (${lead} min before)</button></div>`}
+  </div>
+  <div class="card"><h3>Email, WhatsApp & SMS Reminders</h3><p class="sm mute">Configure where your ${lead}-minute pre-practice reminders should go. Send manually in one tap, or connect an automation webhook below for automatic unattended delivery.</p>
+  <div class="row" style="gap:16px">
+    <label class="chk"><input type="checkbox" id="rc_email" ${ch.email?'checked':''}> Email</label>
+    <label class="chk"><input type="checkbox" id="rc_wa" ${ch.whatsapp?'checked':''}> WhatsApp</label>
+    <label class="chk"><input type="checkbox" id="rc_sms" ${ch.sms?'checked':''}> SMS</label>
+  </div>
+  <label for="re_mail">Reminder Email address</label><input id="re_mail" type="email" placeholder="you@gmail.com" value="${esc(ct.email||authEmail)}">
+  <div class="g2">
+    <div><label for="re_wa">WhatsApp number (with country code)</label><input id="re_wa" type="tel" placeholder="919876543210" value="${esc(ct.whatsapp||'')}"></div>
+    <div><label for="re_sms">SMS phone number</label><input id="re_sms" type="tel" placeholder="+919876543210" value="${esc(ct.sms||'')}"></div>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <button class="btn p" data-act="remSaveCh">Save reminder settings</button>
+    <button class="btn" data-act="remSend" data-ch="email">Send Email reminder</button>
+    <button class="btn" data-act="remSend" data-ch="whatsapp">Send WhatsApp</button>
+    <button class="btn" data-act="remSend" data-ch="sms">Send SMS</button>
+  </div>
+  <label for="re_wh" style="margin-top:14px">Auto-send Webhook URL (optional — for automatic delivery when app is closed)</label>
+  <input id="re_wh" placeholder="https://script.google.com/macros/s/.../exec (or Make / Zapier / n8n / Twilio webhook)" value="${esc(st.remWebhook||'')}">
+  ${st.remWebhook?`<div class="row" style="margin-top:8px"><button class="btn sm t" data-act="remTestWh">Test webhook now</button></div>`:''}
+  <details style="margin-top:10px"><summary style="font-weight:700;cursor:pointer;min-height:38px;padding-top:6px">Free 1-minute Gmail auto-reminder setup (Google Apps Script)</summary>
+  <p class="sm mute">Websites and Android apps cannot silently send Email/WhatsApp/SMS without a server or messaging API. Paste this free script into <b>script.google.com</b>, deploy as Web App (Anyone), paste the URL above, and optionally add a 5-minute time trigger on <code>checkScheduledPractice</code>:</p>
+  <pre class="det" style="font-size:12px">${esc(GAS_CODE)}</pre>
+  <button class="btn sm" data-act="copy" data-text="${esc(GAS_CODE)}">Copy script</button></details>
+  </div>
   <div class="card"><h3>Weekly plan suggestion</h3><ul class="clean"><li><b>Mon / Wed / Fri:</b> 10 min AI talk + 5 min drills</li><li><b>Tue / Thu:</b> 3 interview questions with model answers spoken aloud</li><li><b>Daily:</b> vocabulary review (2–3 min)</li><li><b>Sunday:</b> weekly test and review your history mistakes</li></ul></div>`);
   $('#goal').addEventListener('change',e=>{S.settings.goal=+e.target.value;saveSettings();toast('Goal saved')});
+  $('#rlead').addEventListener('change',e=>{const v=Math.max(1,Math.min(180,Math.round(+e.target.value||20)));S.settings.remLead=v;saveSettings();toast('Remind before: '+v+' min');syncRem()});
 };
 
 /* ---------- HISTORY ---------- */
@@ -655,7 +1487,8 @@ function hDetail(h){const d=h.detail||{};let x='';
   else if(h.type==='message')x=`<div class="det">${d.to?'To: '+esc(d.to)+'\n':''}${d.subject?'Subject: '+esc(d.subject)+'\n\n':''}${esc(d.text)}\n\nYour draft: ${esc(d.raw)}</div>`;
   else if(h.type==='intro')x=`<div class="det">${esc(d.text)}</div>`;
   else x=`<div class="det">${esc(JSON.stringify(d,null,1))}</div>`;
-  return x+`<div class="row"><button class="btn sm" data-act="hDel" data-id="${h.id}">Delete</button></div>`}
+  const cont=(h.type==='talk'||h.type==='interview')?`<button class="btn sm p" data-act="histContinue" data-id="${h.id}">Continue conversation</button>`:'';
+  return x+`<div class="row">${cont}<button class="btn sm" data-act="hDel" data-id="${h.id}">Delete</button></div>`}
 
 /* ---------- PROFILE ---------- */
 const PF=[['name','Your name','e.g. Karthik'],['role','Current role','Software Engineer'],['years','Years of experience','3.5'],['company','Current company','e.g. TCS / Zoho / a product startup'],['domain','Domain / industry','e.g. Banking, Healthcare, E-commerce'],['stack','Tech stack & skills','e.g. Java, Spring Boot, React, AWS, MySQL'],['projects','Key projects (one per line)','e.g. Built payment reconciliation service handling 1M transactions/day',1],['achievements','Achievements & results','e.g. Reduced API latency by 40%, Star performer award 2025',1],['target','Target role','Senior Software Engineer'],['targetCo','Target companies / job description','Company names or paste a JD',1],['goals','My English goals','e.g. Speak confidently in client calls',1]];
@@ -665,68 +1498,166 @@ VIEWS.profile=()=>{const p=S.profile,st=S.settings;
   <form class="card" id="pf">${PF.map(([k,l,ph,ta])=>`<label for="p_${k}">${l}</label>${ta?`<textarea id="p_${k}" rows="3" placeholder="${esc(ph)}">${esc(p[k])}</textarea>`:`<input id="p_${k}" value="${esc(p[k])}" placeholder="${esc(ph)}">`}`).join('')}
   <div class="g2"><div><label for="p_level">Current English level</label><select id="p_level">${['Beginner','Intermediate','Upper-intermediate','Advanced'].map(x=>`<option ${p.level===x?'selected':''}>${x}</option>`).join('')}</select></div><div><label for="p_native">Native language</label><input id="p_native" value="${esc(p.native)}"></div></div>
   <div class="row" style="margin-top:14px"><button class="btn p" type="submit">Save profile</button></div></form>
-  <div class="card"><h3>Voice settings</h3><div class="g2"><div><label for="s_rate">Speaking speed</label><select id="s_rate">${[['0.75','Slow'],['0.9','Relaxed'],['1','Normal'],['1.15','Fast']].map(([v,l])=>`<option value="${v}" ${+st.rate===+v?'selected':''}>${l}</option>`).join('')}</select></div><div><label for="s_voice">Voice</label><select id="s_voice">${[['','Default'],['airy','Airy'],['buttery','Buttery'],['glassy','Glassy'],['rounded','Rounded']].map(([v,l])=>`<option value="${v}" ${st.voice===v?'selected':''}>${l}</option>`).join('')}</select></div></div><div class="row" style="margin-top:10px"><button class="btn" data-act="say" data-text="Hello! This is how I will sound during your practice sessions.">${svg('play',16)}Test voice</button></div></div>
+  <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">AI Voice Changer & Conversation</h3><button class="btn sm" data-act="vcOpen">Open pop-up</button></div>
+  <div class="g2"><div><label for="s_voice">Voice style</label><select id="s_voice">${Object.entries(VOICE_PRESETS).map(([k,v])=>`<option value="${k}" ${st.voice===k?'selected':''}>${v.label}</option>`).join('')}</select></div>
+  <div><label for="s_accent">English accent</label><select id="s_accent">${[['en-US','US English'],['en-GB','UK (British)'],['en-IN','Indian English'],['en-AU','Australian English']].map(([k,l])=>`<option value="${k}" ${st.accent===k?'selected':''}>${l}</option>`).join('')}</select></div></div>
+  <label for="s_vuri">Device / System voice</label><select id="s_vuri"><option value="">Loading voices…</option></select>
+  <div class="g2"><div><label for="s_pitch">Pitch: <span id="s_pv">${(+st.pitch||1).toFixed(2)}</span></label><input type="range" id="s_pitch" min="0.7" max="1.4" step="0.02" value="${+st.pitch||1}"></div>
+  <div><label for="s_rate">Speed: <span id="s_rv">${(+st.rate||0.95).toFixed(2)}x</span></label><input type="range" id="s_rate" min="0.7" max="1.35" step="0.05" value="${+st.rate||0.95}"></div></div>
+  <label for="s_depth">AI reply length</label><select id="s_depth"><option value="natural" ${st.replyDepth!=='concise'?'selected':''}>Natural & Detailed (recommended)</option><option value="concise" ${st.replyDepth==='concise'?'selected':''}>Concise (1-3 sentences)</option></select>
+  <div class="row" style="margin-top:10px"><button class="btn p" data-act="say" data-text="Hello! This is how I will sound during your interview and communication sessions.">${svg('play',16)}Test voice</button></div></div>
   ${window.SpeakupAuth&&window.SpeakupAuth.configured?`<div class="card"><h3>AI model</h3><p class="sm mute">Gemini through Firebase AI Logic. The same AI is used on the website and in the Android app. Leave the default unless Google renames its free Flash model.</p><label for="s_model">Model name</label><input id="s_model" value="${esc(st.aiModel||'gemini-flash-latest')}"><div class="row" style="margin-top:10px"><button class="btn p" data-act="aiSave">Save & test AI</button></div><div id="aires" class="sm" style="margin-top:8px"></div></div>`:''}
   <div class="card"><h3>Your data</h3><div id="cloudst"></div><p class="sm mute" style="margin-top:8px">${window.SpeakupAuth?(window.SpeakupAuth.user?'Saved to your Google account. It also works offline: changes sync when you reconnect. A backup copy is optional.':'You are using offline mode: data stays on this device only.'):'When you\'re signed in, your profile, words and full history are saved privately to your account and sync between your phone and computer.'}</p><div class="row"><button class="btn" data-act="hCopy">Copy backup (JSON)</button><button class="btn" data-act="resetAsk">Clear all history</button></div><div id="rz"></div>
   <details style="margin-top:10px"><summary style="font-weight:700;cursor:pointer;min-height:44px;padding-top:10px">Restore from a backup</summary><label for="bk">Paste backup JSON</label><textarea id="bk" rows="4"></textarea><div class="row" style="margin-top:8px"><button class="btn t" data-act="restore">Restore</button></div></details></div>`);
   paintStatus();
+  loadVoices().then(()=>fillVoiceSel($('#s_vuri')));
   $('#pf').addEventListener('submit',e=>{e.preventDefault();PF.forEach(([k])=>S.profile[k]=$('#p_'+k).value.trim());S.profile.level=$('#p_level').value;S.profile.native=$('#p_native').value.trim()||'Tamil';saveProfile();toast('Profile saved')});
-  $('#s_rate').addEventListener('change',e=>{S.settings.rate=+e.target.value;saveSettings()});
-  $('#s_voice').addEventListener('change',e=>{S.settings.voice=e.target.value;saveSettings()});
+  $('#s_voice').addEventListener('change',e=>{const k=e.target.value,pr=VOICE_PRESETS[k];S.settings.voice=k;if(k!=='custom'&&pr){S.settings.pitch=pr.pitch;S.settings.rate=pr.rate;$('#s_pitch').value=pr.pitch;$('#s_pv').textContent=pr.pitch.toFixed(2);$('#s_rate').value=pr.rate;$('#s_rv').textContent=pr.rate.toFixed(2)+'x'}saveSettings()});
+  $('#s_accent').addEventListener('change',e=>{S.settings.accent=e.target.value;saveSettings()});
+  $('#s_vuri').addEventListener('change',e=>{S.settings.voiceUri=e.target.value;saveSettings()});
+  $('#s_pitch').addEventListener('input',e=>{S.settings.voice='custom';$('#s_voice').value='custom';S.settings.pitch=+e.target.value;$('#s_pv').textContent=S.settings.pitch.toFixed(2);saveSettings()});
+  $('#s_rate').addEventListener('input',e=>{S.settings.voice='custom';$('#s_voice').value='custom';S.settings.rate=+e.target.value;$('#s_rv').textContent=S.settings.rate.toFixed(2)+'x';saveSettings()});
+  $('#s_depth').addEventListener('change',e=>{S.settings.replyDepth=e.target.value;saveSettings()});
 };
 
 /* ---------- actions ---------- */
 const ACT={
  say:el=>speak(el.dataset.text,el),
- sayr:el=>{const r=S.settings.rate;S.settings.rate=+el.dataset.r;speak(el.dataset.text);S.settings.rate=r},
+ sayr:el=>speak(el.dataset.text,el,+el.dataset.r),
+ ttsPause:()=>pauseResumeSpeaking(),
+ ttsStop:()=>stopSpeaking(),
  copy:el=>navigator.clipboard.writeText(el.dataset.text).then(()=>toast('Copied')).catch(()=>toast('Copy blocked — select and copy manually')),
- mic:el=>{const d=R.dict;if(!d)return;const tgt=document.getElementById(el.dataset.target);
-   if(dictBtn){const same=dictBtn===el;d.stop().catch(()=>{});if(same)return}
-   dictTarget=tgt;dictBase=(tgt.value||'').trim();dictBtn=el;
-   d.start().catch(e=>{dictBtn=null;el.classList.remove('live');toast(e&&e.code==='not_granted'?'Microphone permission declined — you can still type.':'Could not start the mic.')})},
- talkStart:el=>talkStart(el.dataset.id),talkSend:()=>talkSend(),talkEnd:()=>talkEnd(),talkQuit:()=>{T=null;VIEWS.talk()},
- ivStart:()=>ivStart(),ivCheck:()=>ivCheck(),ivSkip:()=>{IV.idx++;ivRender()},ivNext:()=>{IV.idx++;ivRender()},ivRetry:()=>{IV.fb[IV.idx]=null;ivRender()},ivQuit:()=>{IV=null;VIEWS.interview()},ivIntro:()=>ivIntro(),
- ivIntroPractice:()=>{IV={type:'intro',diff:'Practice',qs:[{q:'Tell me about yourself.',tip:'Use your script as a guide, but speak naturally — do not memorise word for word.'}],idx:0,ans:[],fb:[],start:Date.now()};ivRender()},
- drG:el=>{D.g=+el.dataset.i;VIEWS.drills()},drScore:el=>drScore(+el.dataset.i),
- vStart:()=>{const now=Date.now();V={q:shuffle(allWords().filter(x=>(x.due||0)<=now)).slice(0,20),i:0,show:false,start:Date.now(),stats:{again:0,good:0,easy:0}};vRev()},
- vFlip:()=>{V.show=true;vRev()},vRate:el=>vRate(el.dataset.r),vStop:()=>{V.q=[];VIEWS.vocab()},vAdd:()=>vAdd(),
+ vcOpen:()=>openVoiceModal(),
+ vcClose:()=>{const m=$('#vmod');if(m)m.remove()},
+ vcCloseBg:(el,e)=>{if(e&&e.target&&e.target.id==='vmod')el.remove()},
+ mic:async el=>{
+   if(dictBusy)return;
+   dictBusy=true;
+   try{
+     let d=R.dict;
+     if(!d){d=await claude.use('dictation').catch(()=>null);if(d){R.dict=d;wireDict(d)}}
+     if(!d){toast('Voice input is not supported in this browser. Use Chrome/Edge or the Android app.');return}
+     const tid=el.dataset.target,tgt=document.getElementById(tid);
+     if(!tgt)return;
+     const wasSame=dictLive&&dictTargetId===tid;
+     if(dictLive||dictBtnId){await stopDict();if(wasSame)return}
+     await stopSpeaking();
+     dictTargetId=tid;
+     dictBtnId=el.id||('mic_'+tid);
+     dictBase=(tgt.value||'').trim();
+     dictLive=true;syncMicUI();
+     await d.start({lang:S.settings.accent||'en-US'});
+   }catch(e){
+     dictLive=false;dictBtnId=null;dictTargetId=null;syncMicUI();
+     toast(e&&e.code==='not_granted'?'Microphone permission declined — allow mic access in settings.':(e&&e.message)||'Could not start the mic.');
+   }finally{dictBusy=false}
+ },
+ talkStart:el=>talkStart(el.dataset.id),talkGenScn:()=>talkGenScn(),talkSend:()=>talkSend(),talkEnd:()=>talkEnd(),
+ talkPause:async()=>{await stopDict();if(T){T.status='paused';persistT();toast('Conversation saved — resume anytime!')}T=null;VIEWS.talk()},
+ talkContinue:()=>{if(T){T.report=null;T.status='paused';persistT();talkRender()}},
+ talkQuit:async()=>{await stopDict();T=null;VIEWS.talk()},
+ talkResume:el=>{const c=(S.convos||[]).find(x=>x.id===el.dataset.id);if(!c)return;T=JSON.parse(JSON.stringify(c));T.busy=false;T.report=null;location.hash='talk';if((location.hash||'')==='#talk')talkRender()},
+ talkDelConvo:el=>{removeConvo(el.dataset.id);toast('Removed');route()},
+ ivStart:()=>ivStart(),ivCheck:()=>ivCheck(),ivSkip:async()=>{await stopDict();IV.idx++;persistIV();ivRender()},ivNext:async()=>{await stopDict();IV.idx++;persistIV();ivRender()},
+ ivRetry:()=>{IV.fb[IV.idx]=null;persistIV();ivRender()},ivMore:()=>ivMore(),
+ ivPause:async()=>{await stopDict();if(IV){IV.status='paused';persistIV();toast('Interview saved — resume anytime!')}IV=null;VIEWS.interview()},
+ ivQuit:async()=>{await stopDict();IV=null;VIEWS.interview()},
+ ivResume:el=>{const c=(S.convos||[]).find(x=>x.id===el.dataset.id);if(!c)return;IV=JSON.parse(JSON.stringify(c));if(IV.idx>=IV.qs.length)IV.idx=Math.max(0,IV.qs.length-1);IV.saved=false;location.hash='interview';if((location.hash||'')==='#interview')ivRender()},
+ ivDelConvo:el=>{removeConvo(el.dataset.id);toast('Removed');route()},
+ ivIntro:()=>ivIntro(),
+ ivIntroPractice:()=>{IV={id:uid(),kind:'interview',type:'intro',diff:'Practice',qs:[{q:'Tell me about yourself.',tip:'Use your script as a guide, but speak naturally — do not memorise word for word.'}],idx:0,ans:[],fb:[],start:Date.now(),updatedAt:Date.now(),status:'paused'};persistIV();ivRender()},
+ resToggleFocus:el=>{syncResInputs();const k=el.dataset.k;const arr=S.resume.focuses||(S.resume.focuses=[]);const i=arr.indexOf(k);if(i>=0){if(arr.length>1)arr.splice(i,1)}else arr.push(k);saveResume();VIEWS.resume()},
+ resAnalyze:()=>resAnalyze(),
+ resSyncProfile:()=>resSyncProfile(),
+ resClear:()=>{S.resume=JSON.parse(JSON.stringify(DEF.resume));RES_FILE=null;saveResume();toast('Resume cleared');VIEWS.resume()},
+ resAsk:()=>resAsk(),
+ resQuickQ:el=>resAsk(el.dataset.q),
+ resChatClear:()=>{S.resume.chat=[];saveResume();VIEWS.resume()},
+ resStartIv:()=>{location.hash='interview'},
+ resStartTalk:()=>{location.hash='talk'},
+ drG:el=>{D.g=+el.dataset.i;VIEWS.drills()},drScore:el=>drScore(+el.dataset.i),drGen:()=>drGen(),phGen:()=>phGen(),
+ vStart:()=>{const now=Date.now(),val=($('#vbatch')&&$('#vbatch').value)||'25';const due=shuffle(allWords().filter(x=>(x.due||0)<=now));const q=val==='all'?due:due.slice(0,+val||25);V={q,i:0,show:false,start:Date.now(),stats:{again:0,good:0,easy:0}};vRev()},
+ vFlip:()=>{V.show=true;vRev()},vRate:el=>vRate(el.dataset.r),vStop:()=>{V.q=[];VIEWS.vocab()},vAdd:()=>vAdd(),vGen:()=>vGen(),
  vDel:el=>{const w=el.dataset.w;delete S.vocab[w];del(R.base+'/lists/vocab',encodeURIComponent(w).replace(/\./g,'%2E'));VIEWS.vocab()},
- qStart:el=>qStart(el.dataset.k),qPick:el=>{Q.pick[Q.i]=+el.dataset.j;qRender()},qNext:()=>{Q.i++;Q.i>=Q.items.length?qDone():qRender()},qQuit:()=>{Q=null;VIEWS.quiz()},
+ qStart:el=>qStart(el.dataset.k),qMore:()=>qStart(Q_LAST.k||'ai',Q_LAST.t,Q_LAST.l,Q_LAST.cnt),qPick:el=>{Q.pick[Q.i]=+el.dataset.j;qRender()},qNext:()=>{Q.i++;Q.i>=Q.items.length?qDone():qRender()},qQuit:()=>{Q=null;VIEWS.quiz()},
  msCh:el=>{MS.ch=el.dataset.k;MS.raw=($('#mr')||{}).value||MS.raw;MS.to='';MS.out='';VIEWS.messages()},msGen:()=>msGen(),msOpen:el=>msOpen(el.dataset.k),
  msCopy:()=>{const t=($('#ms')?'Subject: '+$('#ms').value+'\n\n':'')+$('#mo').value;navigator.clipboard.writeText(t).then(()=>toast('Copied')).catch(()=>toast('Copy blocked — select the text and copy'))},
  rAdd:()=>{const t=$('#rt').value;if(!t)return;S.settings.times=[...new Set([...(S.settings.times||[]),t])].sort();saveSettings();VIEWS.reminders();syncRem()},
  rDel:el=>{S.settings.times.splice(+el.dataset.i,1);saveSettings();VIEWS.reminders();syncRem()},
  rSync:()=>syncRem(),
+ rLeadPick:el=>{S.settings.remLead=+el.dataset.m;saveSettings();toast('Remind before: '+S.settings.remLead+' min');syncRem()},
+ rBrowserPerm:()=>{if(!('Notification' in window))return toast('Browser notifications not supported here.');Notification.requestPermission().then(p=>toast(p==='granted'?'Browser alerts enabled!':'Permission '+p))},
+ remSaveCh:()=>{S.settings.remLead=Math.max(1,Math.min(180,Math.round(+($('#rlead')&&$('#rlead').value)||S.settings.remLead||20)));S.settings.remChannels={notif:true,email:$('#rc_email').checked,whatsapp:$('#rc_wa').checked,sms:$('#rc_sms').checked};S.settings.remContact={email:$('#re_mail').value.trim(),whatsapp:$('#re_wa').value.trim(),sms:$('#re_sms').value.trim()};S.settings.remWebhook=$('#re_wh').value.trim();saveSettings();toast('Reminder settings saved');syncRem()},
+ remTestWh:async()=>{ACT.remSaveCh();const ok=await fireWebhookReminder((S.settings.times&&S.settings.times[0])||'20:30','test',true);toast(ok?'Test webhook sent!':'Could not reach webhook URL (check URL/CORS)')},
+ remSend:el=>{if($('#re_mail')){S.settings.remContact={email:$('#re_mail').value.trim(),whatsapp:$('#re_wa').value.trim(),sms:$('#re_sms').value.trim()};saveSettings()}sendRemChannel(el.dataset.ch,el.dataset.t||(S.settings.times&&S.settings.times[0])||'')},
  hF:el=>{HF=el.dataset.k;VIEWS.history()},hOpen:el=>{HOpen=HOpen===el.dataset.id?null:el.dataset.id;VIEWS.history()},
+ histContinue:el=>{
+   const h=S.history.find(x=>x.id===el.dataset.id);if(!h)return;
+   const d=h.detail||{};
+   const saved=d.convoId&&(S.convos||[]).find(c=>c.id===d.convoId);
+   if(saved){ACT[saved.kind==='talk'?'talkResume':'ivResume']({dataset:{id:saved.id}});return}
+   if(h.type==='talk'){
+     T={id:uid(),kind:'talk',sc:d.sc||{id:'free',t:h.title,r:'a friendly English conversation partner'},msgs:(d.transcript||[]).map(m=>({role:m.r,content:m.c,corr:m.corr||(m.b?{better:m.b,note:''}:null)})),start:Date.now(),updatedAt:Date.now(),busy:false,corr:[],status:'paused',report:null};
+     persistT();location.hash='talk';if((location.hash||'')==='#talk')talkRender();
+   }else if(h.type==='interview'){
+     const items=d.items||[];
+     IV={id:uid(),kind:'interview',type:d.type||'mixed',diff:d.diff||'Medium',qs:items.map(it=>({q:it.q,tip:it.tip||'Use STAR method.'})),idx:0,ans:items.map(it=>it.a==='(skipped)'?'':it.a),fb:items.map(it=>it.fb||(it.corrected?{score:it.score,corrected:it.corrected,model:it.model}:null)),start:Date.now(),updatedAt:Date.now(),status:'paused'};
+     persistIV();location.hash='interview';if((location.hash||'')==='#interview')ivRender();
+   }
+ },
  hDel:el=>{const id=el.dataset.id;S.history=S.history.filter(h=>h.id!==id);del(R.base+'/lists/history',id);HOpen=null;VIEWS.history();toast('Deleted')},
- hCopy:()=>navigator.clipboard.writeText(JSON.stringify({profile:S.profile,settings:S.settings,vocab:S.vocab,history:S.history},null,1)).then(()=>toast('Backup copied')).catch(()=>toast('Copy blocked')),
+ hCopy:()=>navigator.clipboard.writeText(JSON.stringify({profile:S.profile,settings:S.settings,resume:S.resume,vocab:S.vocab,history:S.history,convos:S.convos},null,1)).then(()=>toast('Backup copied')).catch(()=>toast('Copy blocked')),
  resetAsk:()=>{$('#rz').innerHTML='<div class="banner" style="margin-top:10px"><span>Delete all history permanently? Profile and words are kept.</span><span class="row"><button class="btn sm" data-act="resetNo">Cancel</button><button class="btn sm p" data-act="resetYes">Delete history</button></span></div>'},
- aiSave:async()=>{S.settings.aiModel=$('#s_model').value.trim()||'gemini-flash-latest';saveSettings();const o=$('#aires');o.innerHTML='<span class="spin"></span> Testing…';try{const t=await aiText('Reply with exactly: Ready to practise!');o.textContent='✓ AI connected: '+t.trim().slice(0,60)}catch(e){o.textContent='✗ '+aiErr(e)}},
- restore:()=>{try{const j=JSON.parse($('#bk').value);if(!j||!Array.isArray(j.history))throw 0;S.profile={...DEF.profile,...j.profile};S.settings={...S.settings,...j.settings};S.vocab=j.vocab||{};const ids=new Set(S.history.map(h=>h.id));S.history=[...S.history,...j.history.filter(h=>!ids.has(h.id))].sort((a,b)=>b.ts-a.ts);saveLocal();if(R.ready){saveProfile();saveSettings();j.history.forEach(h=>put(R.base+'/lists/history',h.id,h));Object.keys(S.vocab).forEach(saveWord)}toast('Backup restored');VIEWS.profile()}catch(e){toast('That backup text is not valid.')}},
+ aiSave:async()=>{S.settings.aiModel=$('#s_model').value.trim()||'gemini-flash-latest';saveSettings();const o=$('#aires');o.innerHTML=aiLoadHtml('Testing AI connection…','Checking Gemini model '+S.settings.aiModel,true);try{const t=await aiText('Reply with exactly: Ready to practise!');o.textContent='✓ AI connected: '+t.trim().slice(0,60)}catch(e){o.textContent='✗ '+aiErr(e)}},
+ restore:()=>{try{const j=JSON.parse($('#bk').value);if(!j||!Array.isArray(j.history))throw 0;S.profile={...DEF.profile,...j.profile};S.settings={...S.settings,...j.settings};if(j.resume)S.resume={...DEF.resume,...j.resume};S.vocab=j.vocab||{};if(Array.isArray(j.convos))S.convos=j.convos;const ids=new Set(S.history.map(h=>h.id));S.history=[...S.history,...j.history.filter(h=>!ids.has(h.id))].sort((a,b)=>b.ts-a.ts);saveLocal();if(R.ready){saveProfile();saveSettings();saveResume();j.history.forEach(h=>put(R.base+'/lists/history',h.id,h));Object.keys(S.vocab).forEach(saveWord)}toast('Backup restored');VIEWS.profile()}catch(e){toast('That backup text is not valid.')}},
  login:async el=>{const er=$('#lerr');el.disabled=true;el.innerHTML='<span class="spin"></span> Signing in…';er.textContent='';try{await window.SpeakupAuth.signIn();location.reload()}catch(e){el.disabled=false;el.innerHTML=GBTN;er.textContent=loginErr(e)}},
  logout:async()=>{try{await window.SpeakupAuth.signOut()}catch(e){}try{localStorage.removeItem(LK)}catch(e){}location.hash='home';location.reload()},
  offline:()=>{try{localStorage.setItem('speakup_offline_ok','1')}catch(e){}startApp()},
  resetNo:()=>{$('#rz').innerHTML=''},
  resetYes:()=>{const ids=S.history.map(h=>h.id);S.history=[];ids.forEach(id=>del(R.base+'/lists/history',id));saveLocal();toast('History cleared');VIEWS.profile()}
 };
-document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;if(el.tagName==='A')return;if(el.classList.contains('hist')&&e.target.closest('button'))return;e.preventDefault();const f=ACT[el.dataset.act];if(f)f(el)});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;if(el.tagName==='A')return;if(el.classList.contains('hist')&&e.target.closest('button'))return;e.preventDefault();const f=ACT[el.dataset.act];if(f)f(el,e)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ttsActive.state!=='idle')stopSpeaking()});
 
 function startApp(){
+document.body.classList.remove('auth-gate');
 route();
 claude.use('ui').catch(()=>{});
-claude.use('dictation').then(d=>{if(d){R.dict=d;wireDict(d);const v=(location.hash||'#home').slice(1);if(['talk','interview','drills','messages'].includes(v))route()}}).catch(()=>{});
-claude.use('tts').then(t=>{R.tts=t}).catch(()=>{});
+claude.use('dictation').then(d=>{if(d){R.dict=d;wireDict(d);const v=(location.hash||'#home').slice(1);if(['talk','interview','resume','drills','messages'].includes(v))route()}}).catch(()=>{});
+claude.use('tts').then(t=>{R.tts=t;loadVoices()}).catch(()=>{loadVoices()});
 claude.use('sample').then(s=>{R.ai=s}).catch(()=>{});
 initCloud().then(()=>{const u=window.SpeakupAuth&&window.SpeakupAuth.user;if(u&&u.name&&!S.profile.name){S.profile.name=u.name.split(' ')[0];saveProfile();if((location.hash||'#home')==='#home')route()}});
-if(window.SPEAKUP_NATIVE&&S.settings.notif==='ok')window.SpeakupNative.syncReminders(S.settings.times||[]);
+if(window.SPEAKUP_NATIVE&&S.settings.notif==='ok')window.SpeakupNative.syncReminders(S.settings.times||[],{leadMinutes:+(S.settings.remLead||20)});
+checkReminders();
+setInterval(checkReminders,30000);
 }
 const GBTN='<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google';
 function loginErr(e){const c=(e&&e.code)||'',m=String((e&&e.message)||e||'');if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'||/cancel/i.test(m))return 'Sign-in was cancelled.';if(c==='auth/unauthorized-domain')return 'This website address is not authorised. In Firebase console → Authentication → Settings → Authorized domains, add '+location.hostname+'.';if(c==='auth/network-request-failed')return 'No internet connection.';if(/10:|DEVELOPER_ERROR|SHA/i.test(m))return 'Google sign-in is not set up for this app yet: add the SHA-1 fingerprint in Firebase and rebuild (see README).';return 'Sign-in failed: '+m}
-function gate(html){$('#rail').innerHTML='';$('#tabs').innerHTML='';M(`<div style="max-width:440px;margin:8vh auto 0;text-align:center"><div style="display:inline-block;transform:scale(1.8);margin:10px 0 26px">${logo()}</div>${html}</div>`)}
-function showLogin(){gate(`<h1>Your personal English coach</h1><p class="mute">Practise speaking, prepare for interviews and track your progress. Sign in so your history is saved to your account on the website and in the Android app.</p><button class="btn" data-act="login" style="width:100%;margin-top:14px;min-height:52px;font-size:16px">${GBTN}</button><p id="lerr" class="sm" style="color:var(--acc);margin-top:12px"></p>`)}
-function showSetup(){gate(`<h1>Almost ready</h1><p class="mute">Google sign-in, cloud sync and AI need a free Firebase project. Follow the "Firebase setup" steps in the README, then paste your Firebase config into firebase-config.js.</p><button class="btn p" data-act="offline" style="width:100%;margin-top:14px">Continue offline for now</button><p class="sm mute" style="margin-top:10px">Offline mode: drills, quizzes and vocabulary work; data stays on this device.</p>`)}
+function gate(html,full=false){document.body.classList.add('auth-gate');$('#rail').innerHTML='';$('#tabs').innerHTML='';M(full?html:`<div class="auth-card"><div class="auth-brand" style="margin-bottom:14px"><span style="display:inline-flex;transform:scale(1.15)">${logo()}</span><span>SpeakUp</span></div><div><span class="pill">Office & Career English Coach</span></div>${html}</div>`)}
+function showLogin(){gate(`<div class="auth-page">
+  <section class="auth-hero">
+    <div class="row" style="gap:12px"><div class="auth-brand"><span style="display:inline-flex;transform:scale(1.18)">${logo()}</span><span>SpeakUp</span></div><span class="pill">AI Workplace & Career Coach</span></div>
+    <h1>Level up your English. Own every workplace moment.</h1>
+    <p class="lead">Your personal AI communication coach for daily stand-ups, client calls, team meetings, professional writing, and career interviews.</p>
+    <div class="auth-feats">
+      <div class="auth-feat"><div class="ico">${svg('talk',18)}</div><div><b>Office & Client Calls</b><div class="sm mute">Stand-ups, demos, manager 1:1s & tough discussions</div></div></div>
+      <div class="auth-feat"><div class="ico t">${svg('interview',18)}</div><div><b>Job & Career Readiness</b><div class="sm mute">Tailored mock interviews & self-introductions</div></div></div>
+      <div class="auth-feat"><div class="ico t">${svg('drills',18)}</div><div><b>Continuous Voice Coach</b><div class="sm mute">AI Voice Changer, fluency drills & fresh vocabulary</div></div></div>
+      <div class="auth-feat"><div class="ico">${svg('messages',18)}</div><div><b>Messages & Smart Alerts</b><div class="sm mute">Email/WhatsApp/SMS polish & 20-min practice reminders</div></div></div>
+    </div>
+  </section>
+  <section class="auth-card">
+    <h2 style="margin:0 0 6px">Welcome back</h2>
+    <p class="sm mute" style="margin:0 0 18px">Sign in to practise speaking, resume paused conversations anytime, and sync progress across Web & Android.</p>
+    <button class="btn auth-gbtn" data-act="login">${GBTN}</button>
+    <p id="lerr" class="sm" style="color:var(--acc);margin-top:12px"></p>
+    <div class="hr"></div>
+    <p class="sm mute" style="margin:0">Private to your Google account · Unlimited non-repeating AI practice</p>
+  </section>
+</div>`,true)}
+function showSetup(){gate(`<h1 style="margin-top:14px">Almost ready</h1><p class="mute sm">Google sign-in, cloud sync and AI need a free Firebase project. Follow the "Firebase setup" steps in the README, then paste your Firebase config into firebase-config.js.</p><button class="btn p" data-act="offline" style="width:100%;margin-top:14px;min-height:50px">Continue offline for now</button><p class="sm mute" style="margin-top:10px">Offline mode: drills, quizzes and vocabulary work; data stays on this device.</p>`)}
 const AU=window.SpeakupAuth;
-if(AU&&AU.configured){M('<div class="card" style="margin-top:20vh;text-align:center"><span class="spin"></span> Loading…</div>');AU.ready.then(st=>st==='signedin'?startApp():showLogin())}
+if(AU&&AU.configured){document.body.classList.add('auth-gate');M(`<div class="auth-card">${aiLoadHtml('Loading SpeakUp…','Signing in and syncing your practice space')}</div>`);AU.ready.then(st=>st==='signedin'?startApp():showLogin())}
 else if(AU&&!AU.configured&&!(()=>{try{return localStorage.getItem('speakup_offline_ok')}catch(e){return null}})())showSetup();
 else startApp();
 })();

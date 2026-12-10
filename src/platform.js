@@ -107,7 +107,7 @@ let workingModel = null;
 async function sample(input) {
   if (!ai) throw { code: 'unavailable' };
   const msgs = typeof input === 'string' ? [{ role: 'user', content: input }] : input;
-  const contents = msgs.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: String(m.content) }] }));
+  const contents = msgs.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: Array.isArray(m.parts) ? m.parts : [{ text: String(m.content) }] }));
   const pref = chosenModel();
   const list = [...new Set([pref, workingModel, ...MODELS].filter(Boolean))];
   let lastErr, rateErr;
@@ -136,27 +136,141 @@ async function sample(input) {
 function webDictation() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) return null;
-  let rec = null, onP = null, onF = null, onS = null;
-  return {
-    onPartial: f => { onP = f; }, onFinal: f => { onF = f; }, onState: f => { onS = f; },
-    start: () => new Promise((res, rej) => {
-      rec = new SR();
-      rec.lang = 'en-US'; rec.continuous = true; rec.interimResults = true;
-      rec.onstart = () => { onS && onS({ state: 'listening' }); res(); };
-      rec.onresult = ev => {
-        let interim = '';
-        for (let i = ev.resultIndex; i < ev.results.length; i++) {
-          const r = ev.results[i];
-          if (r.isFinal) onF && onF({ text: r[0].transcript.trim() });
-          else interim += r[0].transcript;
+  let rec = null, onP = null, onF = null, onS = null, onE = null;
+  let wantListening = false, active = false, restartTimer = null, token = 0, noSpeechStreak = 0, lang = 'en-US';
+  let startPromise = null;
+
+  function clearTimer() {
+    if (restartTimer) { clearTimeout(restartTimer); restartTimer = null; }
+  }
+
+  function finish(reason) {
+    clearTimer();
+    wantListening = false;
+    active = false;
+    rec = null;
+    onS && onS({ state: 'idle', reason: reason || 'stopped' });
+  }
+
+  function spawn(myToken, resolveStart, rejectStart) {
+    if (!wantListening || myToken !== token) return;
+    let settled = false, sessionFinal = '', committed = false;
+    const r = new SR();
+    rec = r;
+    r.lang = lang || 'en-US';
+    r.continuous = true;
+    r.interimResults = true;
+    r.maxAlternatives = 1;
+
+    function commitSession() {
+      if (committed) return;
+      committed = true;
+      const t = sessionFinal.trim();
+      sessionFinal = '';
+      if (t && onF) onF({ text: t });
+    }
+
+    r.onstart = () => {
+      if (myToken !== token) { try { r.abort(); } catch (e) {} return; }
+      active = true;
+      onS && onS({ state: 'listening' });
+      if (!settled && resolveStart) { settled = true; resolveStart(); }
+    };
+    r.onresult = ev => {
+      if (myToken !== token) return;
+      noSpeechStreak = 0;
+      let fin = '', interim = '';
+      for (let i = 0; i < ev.results.length; i++) {
+        const res = ev.results[i];
+        const tr = (res[0] && res[0].transcript || '').trim();
+        if (!tr) continue;
+        if (res.isFinal) fin += (fin ? ' ' : '') + tr;
+        else interim += (interim ? ' ' : '') + tr;
+      }
+      sessionFinal = fin;
+      const combined = (fin + (interim ? ' ' + interim : '')).trim();
+      if (onP) onP({ text: combined });
+    };
+    r.onerror = e => {
+      if (myToken !== token) return;
+      const err = e && e.error;
+      if (err === 'not-allowed' || err === 'service-not-allowed') {
+        wantListening = false;
+        if (!settled && rejectStart) { settled = true; rejectStart({ code: 'not_granted' }); }
+        onE && onE({ code: 'not_granted', message: 'Microphone permission was denied.' });
+        commitSession();
+        finish('not_granted');
+        return;
+      }
+      if (err === 'audio-capture') {
+        wantListening = false;
+        if (!settled && rejectStart) { settled = true; rejectStart({ code: 'no_mic', message: 'No working microphone found.' }); }
+        onE && onE({ code: 'no_mic', message: 'No working microphone was detected.' });
+        commitSession();
+        finish('no_mic');
+        return;
+      }
+      if (err === 'no-speech') {
+        noSpeechStreak++;
+        return; // onend will auto-restart if wantListening is still true
+      }
+      if (err !== 'aborted') {
+        onE && onE({ code: err || 'mic_error', message: 'Mic notice: ' + err });
+      }
+    };
+    r.onend = () => {
+      if (myToken !== token) return;
+      active = false;
+      commitSession();
+      if (wantListening) {
+        if (noSpeechStreak >= 12) {
+          onE && onE({ code: 'silence_timeout', message: 'No speech detected for a while — mic paused.' });
+          finish('timeout');
+          return;
         }
-        if (interim && onP) onP({ text: interim.trim() });
-      };
-      rec.onerror = e => { if (e.error === 'not-allowed') rej({ code: 'not_granted' }); };
-      rec.onend = () => { onS && onS({ state: 'idle', reason: 'stopped' }); };
-      try { rec.start(); } catch (e) { rej(e); }
-    }),
-    stop: async () => { try { rec && rec.stop(); } catch (e) {} }
+        clearTimer();
+        restartTimer = setTimeout(() => spawn(myToken, null, null), 150);
+      } else {
+        finish('stopped');
+      }
+    };
+
+    try {
+      r.start();
+    } catch (e) {
+      if (!settled && rejectStart) { settled = true; rejectStart(e); }
+      finish('error');
+    }
+  }
+
+  return {
+    onPartial: f => { onP = f; },
+    onFinal: f => { onF = f; },
+    onState: f => { onS = f; },
+    onError: f => { onE = f; },
+    isListening: () => wantListening || active,
+    start: (opts = {}) => {
+      if (startPromise) return startPromise;
+      lang = opts.lang || 'en-US';
+      clearTimer();
+      if (rec) { try { rec.abort(); } catch (e) {} rec = null; }
+      try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+      token++;
+      const myToken = token;
+      wantListening = true;
+      noSpeechStreak = 0;
+      startPromise = new Promise((res, rej) => spawn(myToken, res, rej))
+        .finally(() => { startPromise = null; });
+      return startPromise;
+    },
+    stop: async () => {
+      clearTimer();
+      wantListening = false;
+      token++;
+      const r = rec; rec = null;
+      if (r) { try { r.stop(); } catch (e) {} }
+      finish('manual');
+    }
   };
 }
 
