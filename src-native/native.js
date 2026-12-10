@@ -20,60 +20,230 @@
   var LN = reg('LocalNotifications');
   var App = reg('App');
 
+  /* ---------- Text to speech (with voice changer + pause/resume/stop) ---------- */
+  var cachedVoices = null;
+  var ttsState = { text: '', opts: {}, offset: 0, baseOffset: 0, paused: false, speaking: false, handle: null };
 
-  /* ---------- Text to speech ---------- */
+  async function runNativeSpeak(chunk, o) {
+    if (ttsState.handle) { try { await ttsState.handle.remove(); } catch (e) {} ttsState.handle = null; }
+    try {
+      ttsState.handle = await TTS.addListener('onRangeStart', function (info) {
+        if (info && typeof info.start === 'number') {
+          ttsState.offset = ttsState.baseOffset + info.start;
+        }
+      });
+    } catch (e) {}
+    var opts = {
+      text: String(chunk),
+      lang: o.lang || 'en-US',
+      rate: o.rate != null ? Number(o.rate) : 1,
+      pitch: o.pitch != null ? Number(o.pitch) : 1,
+      volume: 1,
+      category: 'playback'
+    };
+    if (o.voiceIndex != null && o.voiceIndex !== '' && !isNaN(Number(o.voiceIndex))) {
+      opts.voice = Number(o.voiceIndex);
+    }
+    ttsState.speaking = true;
+    try {
+      await TTS.speak(opts);
+    } finally {
+      if (!ttsState.paused) ttsState.speaking = false;
+      if (ttsState.handle) { try { await ttsState.handle.remove(); } catch (e) {} ttsState.handle = null; }
+    }
+  }
+
   var tts = {
+    getVoices: async function () {
+      try {
+        var r = await TTS.getSupportedVoices();
+        var list = (r && r.voices) || [];
+        cachedVoices = list.map(function (v, idx) {
+          return {
+            index: idx,
+            name: v.name || ('Voice ' + (idx + 1)),
+            lang: v.lang || 'en-US',
+            voiceURI: v.voiceURI || '',
+            localService: !!v.localService
+          };
+        });
+        return cachedVoices;
+      } catch (e) {
+        return cachedVoices || [];
+      }
+    },
     speak: async function (text, o) {
       o = o || {};
-      await TTS.speak({ text: String(text), lang: 'en-US', rate: o.rate || 1, pitch: 1, volume: 1, category: 'playback' });
+      ttsState.paused = false;
+      ttsState.text = String(text);
+      ttsState.opts = o;
+      ttsState.offset = 0;
+      ttsState.baseOffset = 0;
+      await runNativeSpeak(ttsState.text, o);
     },
-    stop: function () { return TTS.stop(); }
+    pause: async function () {
+      if (!ttsState.speaking) return;
+      ttsState.paused = true;
+      ttsState.speaking = false;
+      try { await TTS.stop(); } catch (e) {}
+    },
+    resume: async function () {
+      if (!ttsState.paused || !ttsState.text) return;
+      ttsState.paused = false;
+      var start = Math.max(0, Math.min(ttsState.offset, ttsState.text.length));
+      // Step back to word start so resuming doesn't cut mid-word
+      while (start > 0 && !/\s/.test(ttsState.text.charAt(start - 1))) start--;
+      ttsState.baseOffset = start;
+      var rem = ttsState.text.slice(start).trim();
+      if (!rem) return;
+      await runNativeSpeak(rem, ttsState.opts);
+    },
+    stop: async function () {
+      ttsState.paused = false;
+      ttsState.speaking = false;
+      ttsState.text = '';
+      ttsState.offset = 0;
+      ttsState.baseOffset = 0;
+      if (ttsState.handle) { try { await ttsState.handle.remove(); } catch (e) {} ttsState.handle = null; }
+      return TTS.stop().catch(function () {});
+    }
   };
 
-  /* ---------- Speech to text (dictation) ---------- */
-  var onP = null, onF = null, onS = null, last = '', listening = false;
-  function finish(reason) {
-    if (!listening) return;
+  /* ---------- Continuous Speech to text (dictation) ---------- */
+  var onP = null, onF = null, onS = null, onE = null;
+  var last = '', listening = false, wantListening = false;
+  var restartTimer = null, sessionToken = 0, errStreak = 0, currentLang = 'en-US';
+  var startPromise = null;
+
+  function clearRestart() {
+    if (restartTimer) { clearTimeout(restartTimer); restartTimer = null; }
+  }
+
+  function emitIdle(reason) {
+    clearRestart();
+    wantListening = false;
     listening = false;
     var t = last; last = '';
     if (t && onF) onF({ text: t });
-    if (onS) onS({ state: 'idle', reason: reason });
+    if (onS) onS({ state: 'idle', reason: reason || 'stopped' });
   }
+
+  async function launchRecognition(token) {
+    if (!wantListening || token !== sessionToken) return;
+    last = '';
+    try {
+      var st = await SR.isListening().catch(function () { return { listening: false }; });
+      if (st && st.listening) {
+        await SR.stop().catch(function () {});
+      }
+    } catch (e) {}
+    if (!wantListening || token !== sessionToken) return;
+
+    try {
+      await SR.start({
+        language: currentLang || 'en-US',
+        maxResults: 1,
+        partialResults: true,
+        popup: false
+      });
+    } catch (e) {
+      if (!wantListening || token !== sessionToken) return;
+      errStreak++;
+      if (errStreak >= 3) {
+        if (onE) onE({ code: 'mic_error', message: (e && e.message) || 'Speech recognition stopped unexpectedly.' });
+        emitIdle('error');
+        return;
+      }
+      clearRestart();
+      restartTimer = setTimeout(function () { launchRecognition(token); }, 320);
+    }
+  }
+
   var dictation = {
     onPartial: function (f) { onP = f; },
     onFinal: function (f) { onF = f; },
     onState: function (f) { onS = f; },
-    start: async function () {
-      var a = await SR.available().catch(function () { return { available: false }; });
-      if (!a.available) throw { code: 'unavailable', message: 'Speech recognition is not available. Install/enable the Google app.' };
-      var p = await SR.checkPermissions();
-      if (p.speechRecognition !== 'granted') {
-        p = await SR.requestPermissions();
-        if (p.speechRecognition !== 'granted') throw { code: 'not_granted' };
+    onError: function (f) { onE = f; },
+    isListening: function () { return wantListening || listening; },
+    start: async function (opts) {
+      if (startPromise) return startPromise;
+      startPromise = (async function () {
+        opts = opts || {};
+        currentLang = opts.lang || 'en-US';
+        try { await TTS.stop(); } catch (e) {}
+
+        var a = await SR.available().catch(function () { return { available: false }; });
+        if (!a.available) {
+          throw { code: 'unavailable', message: 'Speech recognition is not available. Install/enable the Google app.' };
+        }
+        var p = await SR.checkPermissions();
+        if (p.speechRecognition !== 'granted') {
+          p = await SR.requestPermissions();
+          if (p.speechRecognition !== 'granted') throw { code: 'not_granted' };
+        }
+
+        clearRestart();
+        sessionToken++;
+        var token = sessionToken;
+        errStreak = 0;
+        last = '';
+        wantListening = true;
+        listening = true;
+
+        await SR.removeAllListeners();
+        await SR.addListener('partialResults', function (d) {
+          if (token !== sessionToken) return;
+          var t = (d && d.matches && d.matches[0]) || '';
+          if (!t) return;
+          errStreak = 0;
+          last = t;
+          if (onP) onP({ text: t });
+        });
+        await SR.addListener('listeningState', function (d) {
+          if (token !== sessionToken) return;
+          if (d && d.status === 'started') {
+            listening = true;
+            if (onS) onS({ state: 'listening' });
+            return;
+          }
+          if (d && d.status === 'stopped') {
+            var seg = last; last = '';
+            if (seg && onF) onF({ text: seg });
+            if (wantListening) {
+              // Automatically keep listening across thinking pauses until user taps Stop
+              if (!seg) errStreak++; else errStreak = 0;
+              if (errStreak >= 8) {
+                if (onE) onE({ code: 'silence_timeout', message: 'No speech detected for a while — mic paused.' });
+                emitIdle('timeout');
+                return;
+              }
+              clearRestart();
+              restartTimer = setTimeout(function () { launchRecognition(token); }, 180);
+            } else {
+              emitIdle('stopped');
+            }
+          }
+        });
+
+        if (onS) onS({ state: 'listening' });
+        await launchRecognition(token);
+      })();
+      try {
+        return await startPromise;
+      } finally {
+        startPromise = null;
       }
-      last = '';
-      await SR.removeAllListeners();
-      await SR.addListener('partialResults', function (d) {
-        var t = (d.matches || [])[0] || '';
-        if (!t) return;
-        last = t;
-        if (onP) onP({ text: t });
-      });
-      await SR.addListener('listeningState', function (d) {
-        if (d.status === 'stopped') finish('stopped');
-      });
-      listening = true;
-      if (onS) onS({ state: 'listening' });
-      SR.start({ language: 'en-US', maxResults: 1, partialResults: true, popup: false })
-        .catch(function () { finish('error'); });
     },
     stop: async function () {
+      clearRestart();
+      wantListening = false;
+      sessionToken++;
       try { await SR.stop(); } catch (e) {}
-      finish('stopped');
+      emitIdle('manual');
     }
   };
 
-  /* ---------- Phone extras ---------- */
+  /* ---------- Phone extras & 20-min-before reminders ---------- */
   var NUDGES = [
     'Five minutes of speaking today keeps your streak alive.',
     'Your next interview could be in English — practise one answer now.',
@@ -81,8 +251,15 @@
     'Review your vocabulary cards — it takes 2 minutes.',
     'Speak, don\'t just read. Open SpeakUp and talk for 5 minutes.'
   ];
+  function shiftTime(hm, deltaMin) {
+    var total = (hm[0] * 60 + hm[1] + deltaMin) % 1440;
+    if (total < 0) total += 1440;
+    return [Math.floor(total / 60), total % 60];
+  }
   window.SpeakupNative = {
-    syncReminders: async function (times) {
+    syncReminders: async function (times, opts) {
+      opts = opts || {};
+      var lead = Math.max(1, Math.min(180, Number(opts.leadMinutes != null ? opts.leadMinutes : 20)));
       try {
         var p = await LN.checkPermissions();
         if (p.display !== 'granted') {
@@ -93,26 +270,39 @@
         if (pend.notifications && pend.notifications.length) {
           await LN.cancel({ notifications: pend.notifications.map(function (n) { return { id: n.id }; }) });
         }
-        if (!times.length) return 'ok';
-        await LN.schedule({
-          notifications: times.map(function (t, i) {
-            var hm = t.split(':').map(Number);
-            return {
-              id: 100 + i,
-              title: 'Time to speak English',
-              body: NUDGES[i % NUDGES.length],
-              schedule: { on: { hour: hm[0], minute: hm[1] }, allowWhileIdle: true },
-              extra: { route: 'talk' }
-            };
-          })
+        if (!times || !times.length) return 'ok';
+        var list = [];
+        times.forEach(function (t, i) {
+          var hm = t.split(':').map(Number);
+          var pre = shiftTime(hm, -lead);
+          // 1) Pre-reminder (e.g. 20 minutes before)
+          list.push({
+            id: 200 + i,
+            title: lead + ' min until your English practice (' + t + ')',
+            body: 'Get ready for SpeakUp! Tap to start early or send your reminder.',
+            schedule: { on: { hour: pre[0], minute: pre[1] }, allowWhileIdle: true },
+            extra: { route: 'reminders', kind: 'pre', time: t }
+          });
+          // 2) On-time practice reminder
+          list.push({
+            id: 100 + i,
+            title: 'Time to speak English',
+            body: NUDGES[i % NUDGES.length],
+            schedule: { on: { hour: hm[0], minute: hm[1] }, allowWhileIdle: true },
+            extra: { route: 'talk', kind: 'due', time: t }
+          });
         });
+        await LN.schedule({ notifications: list });
         return 'ok';
       } catch (e) { console.warn('reminders', e); return 'error'; }
     },
     open: function (url) { window.location.href = url; }
   };
 
-  LN.addListener('localNotificationActionPerformed', function () { location.hash = 'talk'; }).catch(function () {});
+  LN.addListener('localNotificationActionPerformed', function (ev) {
+    var route = (ev && ev.notification && ev.notification.extra && ev.notification.extra.route) || 'talk';
+    location.hash = route;
+  }).catch(function () {});
 
   App.addListener('backButton', function (ev) {
     var h = (location.hash || '#home').slice(1);
