@@ -121,14 +121,15 @@ async function sample(input) {
     } catch (e) {
       lastErr = e;
       const msg = String((e && e.message) || e);
-      if (/404|not found|not supported|is not available/i.test(msg)) continue; // try the next model name
-      if (/429|quota|exhausted|rate/i.test(msg)) { rateErr = msg; continue; }
+      if (/\b404\b|not found|not supported|is not available/i.test(msg)) continue; // try the next model name
+      if (/\b429\b|\b503\b|quota|exhausted|rate[ _-]?limit|too many requests|overloaded|unavailable|high demand/i.test(msg)) { rateErr = msg; continue; }
       if (/app.?check/i.test(msg)) throw { code: 'api', message: 'Firebase App Check is blocking AI. In Firebase console → App Check → APIs, set "Firebase AI Logic" to Unenforced.' };
       if (/network|failed to fetch|offline/i.test(msg)) throw { code: 'offline', message: msg };
       throw { code: 'api', message: msg };
     }
   }
-  throw { code: 'api', message: 'No Gemini model available: ' + ((lastErr && lastErr.message) || '') };
+    if (rateErr) throw { code: 'api', message: 'Model busy or quota reached: ' + rateErr.slice(0, 300) };
+    throw { code: 'api', message: 'No Gemini model available: ' + ((lastErr && lastErr.message) || '') };
 }
 
 /* ---------- Voice on the web (Android uses native.js) ---------- */
