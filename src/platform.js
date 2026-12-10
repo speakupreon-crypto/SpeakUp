@@ -110,7 +110,7 @@ async function sample(input) {
   const contents = msgs.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: String(m.content) }] }));
   const pref = chosenModel();
   const list = [...new Set([pref, workingModel, ...MODELS].filter(Boolean))];
-  let lastErr;
+  let lastErr, rateErr;
   for (const name of list) {
     try {
       const model = getGenerativeModel(ai, { model: name, generationConfig: { temperature: 0.7 } });
@@ -122,7 +122,7 @@ async function sample(input) {
       lastErr = e;
       const msg = String((e && e.message) || e);
       if (/404|not found|not supported|is not available/i.test(msg)) continue; // try the next model name
-      if (/429|quota|exhausted|rate/i.test(msg)) throw { code: 'rate_limited', message: msg };
+      if (/429|quota|exhausted|rate/i.test(msg)) { rateErr = msg; continue; }
       if (/app.?check/i.test(msg)) throw { code: 'api', message: 'Firebase App Check is blocking AI. In Firebase console → App Check → APIs, set "Firebase AI Logic" to Unenforced.' };
       if (/network|failed to fetch|offline/i.test(msg)) throw { code: 'offline', message: msg };
       throw { code: 'api', message: msg };
