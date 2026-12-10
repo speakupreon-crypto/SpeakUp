@@ -5,10 +5,10 @@
 // These values are not secret — they only identify your Firebase project.
 // ─────────────────────────────────────────────────────────────────────────────
 window.FIREBASE_CONFIG = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "your-project-id.firebaseapp.com",
-  projectId: "your-project-id",
-  storageBucket: "your-project-id.firebasestorage.app",
-  messagingSenderId: "000000000000",
-  appId: "1:000000000000:web:0000000000000000"
+  apiKey: "PASTE_YOUR_API_KEY_FROM_FIREBASE",
+  authDomain: "speakup-43381.firebaseapp.com",
+  projectId: "speakup-43381",
+  storageBucket: "speakup-43381.firebasestorage.app",
+  messagingSenderId: "723602645289",
+  appId: "PASTE_YOUR_APP_ID_FROM_FIREBASE"
 };
