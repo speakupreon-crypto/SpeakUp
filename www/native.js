@@ -112,33 +112,72 @@
   /* ---------- Continuous Speech to text (dictation) ---------- */
   var onP = null, onF = null, onS = null, onE = null;
   var last = '', listening = false, wantListening = false;
-  var restartTimer = null, sessionToken = 0, errStreak = 0, currentLang = 'en-US';
+  var restartTimer = null, flushTimer = null, watchdogTimer = null;
+  var sessionToken = 0, errStreak = 0, currentLang = 'en-US', lastLaunchAt = 0;
   var startPromise = null;
 
-  function clearRestart() {
+  function clearTimers() {
     if (restartTimer) { clearTimeout(restartTimer); restartTimer = null; }
+    if (flushTimer) { clearTimeout(flushTimer); flushTimer = null; }
+  }
+  function stopWatchdog() {
+    if (watchdogTimer) { clearInterval(watchdogTimer); watchdogTimer = null; }
+  }
+
+  function flushPending() {
+    var t = (last || '').trim();
+    last = '';
+    if (t && onF) onF({ text: t });
+    return t;
   }
 
   function emitIdle(reason) {
-    clearRestart();
+    clearTimers();
+    stopWatchdog();
     wantListening = false;
     listening = false;
-    var t = last; last = '';
-    if (t && onF) onF({ text: t });
+    flushPending();
     if (onS) onS({ state: 'idle', reason: reason || 'stopped' });
+  }
+
+  function scheduleRestart(token, delayMs) {
+    if (!wantListening || token !== sessionToken || restartTimer) return;
+    restartTimer = setTimeout(function () {
+      restartTimer = null;
+      launchRecognition(token);
+    }, delayMs != null ? delayMs : 220);
+  }
+
+  function startWatchdog(token) {
+    stopWatchdog();
+    watchdogTimer = setInterval(async function () {
+      if (!wantListening || token !== sessionToken) { stopWatchdog(); return; }
+      if (restartTimer || flushTimer) return;
+      if (Date.now() - lastLaunchAt < 1200) return;
+      try {
+        var st = await SR.isListening();
+        if (!wantListening || token !== sessionToken || restartTimer || flushTimer) return;
+        if (!st || !st.listening) {
+          // Android SpeechRecognizer stopped silently (e.g. onError / no-match / timeout)
+          var seg = flushPending();
+          if (!seg) errStreak++; else errStreak = 0;
+          if (errStreak >= 10) {
+            if (onE) onE({ code: 'silence_timeout', message: 'No speech detected for a while — mic paused.' });
+            emitIdle('timeout');
+            return;
+          }
+          scheduleRestart(token, 220);
+        }
+      } catch (e) {}
+    }, 650);
   }
 
   async function launchRecognition(token) {
     if (!wantListening || token !== sessionToken) return;
     last = '';
-    try {
-      var st = await SR.isListening().catch(function () { return { listening: false }; });
-      if (st && st.listening) {
-        await SR.stop().catch(function () {});
-      }
-    } catch (e) {}
-    if (!wantListening || token !== sessionToken) return;
-
+    lastLaunchAt = Date.now();
+    // Never await SR.stop() here: @capacitor-community/speech-recognition v8 stop() never calls call.resolve()
+    // and Android beginListening() already cancels/destroys the prior recognizer before startListening().
     try {
       await SR.start({
         language: currentLang || 'en-US',
@@ -149,13 +188,12 @@
     } catch (e) {
       if (!wantListening || token !== sessionToken) return;
       errStreak++;
-      if (errStreak >= 3) {
+      if (errStreak >= 4) {
         if (onE) onE({ code: 'mic_error', message: (e && e.message) || 'Speech recognition stopped unexpectedly.' });
         emitIdle('error');
         return;
       }
-      clearRestart();
-      restartTimer = setTimeout(function () { launchRecognition(token); }, 320);
+      scheduleRestart(token, 380);
     }
   }
 
@@ -174,15 +212,16 @@
 
         var a = await SR.available().catch(function () { return { available: false }; });
         if (!a.available) {
-          throw { code: 'unavailable', message: 'Speech recognition is not available. Install/enable the Google app.' };
+          throw { code: 'unavailable', message: 'Speech recognition is not available. Enable the Google app / Speech Services.' };
         }
-        var p = await SR.checkPermissions();
+        var p = await SR.checkPermissions().catch(function () { return { speechRecognition: 'prompt' }; });
         if (p.speechRecognition !== 'granted') {
           p = await SR.requestPermissions();
           if (p.speechRecognition !== 'granted') throw { code: 'not_granted' };
         }
 
-        clearRestart();
+        clearTimers();
+        stopWatchdog();
         sessionToken++;
         var token = sessionToken;
         errStreak = 0;
@@ -190,7 +229,7 @@
         wantListening = true;
         listening = true;
 
-        await SR.removeAllListeners();
+        await SR.removeAllListeners().catch(function () {});
         await SR.addListener('partialResults', function (d) {
           if (token !== sessionToken) return;
           var t = (d && d.matches && d.matches[0]) || '';
@@ -207,25 +246,30 @@
             return;
           }
           if (d && d.status === 'stopped') {
-            var seg = last; last = '';
-            if (seg && onF) onF({ text: seg });
-            if (wantListening) {
-              // Automatically keep listening across thinking pauses until user taps Stop
-              if (!seg) errStreak++; else errStreak = 0;
-              if (errStreak >= 8) {
-                if (onE) onE({ code: 'silence_timeout', message: 'No speech detected for a while — mic paused.' });
-                emitIdle('timeout');
-                return;
+            listening = false;
+            if (flushTimer) { clearTimeout(flushTimer); flushTimer = null; }
+            // Wait briefly after onEndOfSpeech so Android's delayed onResults() final words arrive before restart
+            flushTimer = setTimeout(function () {
+              flushTimer = null;
+              if (token !== sessionToken) return;
+              var seg = flushPending();
+              if (wantListening) {
+                if (!seg) errStreak++; else errStreak = 0;
+                if (errStreak >= 10) {
+                  if (onE) onE({ code: 'silence_timeout', message: 'No speech detected for a while — mic paused.' });
+                  emitIdle('timeout');
+                  return;
+                }
+                scheduleRestart(token, 140);
+              } else {
+                emitIdle('stopped');
               }
-              clearRestart();
-              restartTimer = setTimeout(function () { launchRecognition(token); }, 180);
-            } else {
-              emitIdle('stopped');
-            }
+            }, 260);
           }
         });
 
         if (onS) onS({ state: 'listening' });
+        startWatchdog(token);
         await launchRecognition(token);
       })();
       try {
@@ -235,10 +279,16 @@
       }
     },
     stop: async function () {
-      clearRestart();
+      var wasActive = wantListening || listening;
+      clearTimers();
+      stopWatchdog();
       wantListening = false;
+      listening = false;
       sessionToken++;
-      try { await SR.stop(); } catch (e) {}
+      // Fire-and-forget SR.stop() when active because v8 plugin stop() does not resolve its Promise on Android
+      if (wasActive) {
+        try { SR.stop().catch(function () {}); } catch (e) {}
+      }
       emitIdle('manual');
     }
   };
